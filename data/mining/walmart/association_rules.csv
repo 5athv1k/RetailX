@@ -1,0 +1,16 @@
+item_a,item_b,support,confidence,lift,rule_type
+WMT-APP-06,WMT-BEV-02,0.4673,0.9454,1.9,Reconstructed Demand Basket
+WMT-GRO-01,WMT-HME-04,0.4695,0.9398,1.9,Reconstructed Demand Basket
+WMT-HLT-07,WMT-HME-04,0.4707,0.9426,1.9,Reconstructed Demand Basket
+WMT-ELC-05,WMT-HME-04,0.4573,0.9366,1.89,Reconstructed Demand Basket
+WMT-GRO-01,WMT-HLT-07,0.4704,0.9416,1.89,Reconstructed Demand Basket
+WMT-HME-04,WMT-TOY-08,0.4535,0.9148,1.89,Reconstructed Demand Basket
+WMT-BAK-10,WMT-GRO-01,0.4638,0.9376,1.88,Reconstructed Demand Basket
+WMT-BAK-10,WMT-HME-04,0.4604,0.9307,1.88,Reconstructed Demand Basket
+WMT-ELC-05,WMT-GRO-01,0.4576,0.9372,1.88,Reconstructed Demand Basket
+WMT-ELC-05,WMT-HLT-07,0.4581,0.9382,1.88,Reconstructed Demand Basket
+WMT-ELC-05,WMT-TOY-08,0.4463,0.9139,1.88,Reconstructed Demand Basket
+WMT-GRO-01,WMT-TOY-08,0.4546,0.91,1.88,Reconstructed Demand Basket
+WMT-BAK-10,WMT-ELC-05,0.4515,0.9128,1.87,Reconstructed Demand Basket
+WMT-BAK-10,WMT-HLT-07,0.4618,0.9336,1.87,Reconstructed Demand Basket
+WMT-BAK-10,WMT-TOY-08,0.4495,0.9085,1.87,Reconstructed Demand Basket

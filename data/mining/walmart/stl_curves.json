@@ -1,0 +1,4222 @@
+{
+  "WMT-APP-06": [
+    {
+      "date": "2012-09-03",
+      "observed": 359.0,
+      "trend": 460.4,
+      "seasonal": -116.0,
+      "residual": 14.6
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 319.0,
+      "trend": 465.9,
+      "seasonal": -120.1,
+      "residual": -26.8
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 373.0,
+      "trend": 470.9,
+      "seasonal": -110.7,
+      "residual": 12.8
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 360.0,
+      "trend": 475.7,
+      "seasonal": -111.6,
+      "residual": -4.1
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 554.0,
+      "trend": 480.4,
+      "seasonal": 66.2,
+      "residual": 7.4
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 830.0,
+      "trend": 485.5,
+      "seasonal": 262.9,
+      "residual": 81.6
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 606.0,
+      "trend": 491.0,
+      "seasonal": 129.1,
+      "residual": -14.0
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 377.0,
+      "trend": 496.4,
+      "seasonal": -113.1,
+      "residual": -6.3
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 396.0,
+      "trend": 494.8,
+      "seasonal": -120.9,
+      "residual": 22.1
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 464.0,
+      "trend": 477.1,
+      "seasonal": -112.7,
+      "residual": 99.6
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 498.0,
+      "trend": 465.1,
+      "seasonal": -99.0,
+      "residual": 132.0
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 423.0,
+      "trend": 456.1,
+      "seasonal": 53.6,
+      "residual": -86.7
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 608.0,
+      "trend": 448.0,
+      "seasonal": 254.8,
+      "residual": -94.7
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 460.0,
+      "trend": 437.2,
+      "seasonal": 131.3,
+      "residual": -108.4
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 309.0,
+      "trend": 419.0,
+      "seasonal": -113.1,
+      "residual": 3.1
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 287.0,
+      "trend": 410.7,
+      "seasonal": -116.4,
+      "residual": -7.3
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 288.0,
+      "trend": 408.6,
+      "seasonal": -115.2,
+      "residual": -5.4
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 320.0,
+      "trend": 406.7,
+      "seasonal": -87.0,
+      "residual": 0.3
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 524.0,
+      "trend": 404.6,
+      "seasonal": 49.5,
+      "residual": 69.9
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 651.0,
+      "trend": 402.5,
+      "seasonal": 248.2,
+      "residual": 0.3
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 540.0,
+      "trend": 400.7,
+      "seasonal": 134.5,
+      "residual": 4.8
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 291.0,
+      "trend": 399.1,
+      "seasonal": -114.1,
+      "residual": 6.1
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 277.0,
+      "trend": 397.1,
+      "seasonal": -111.1,
+      "residual": -9.0
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 276.0,
+      "trend": 394.5,
+      "seasonal": -116.7,
+      "residual": -1.8
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 324.0,
+      "trend": 392.4,
+      "seasonal": -73.2,
+      "residual": 4.8
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 428.0,
+      "trend": 391.2,
+      "seasonal": 35.1,
+      "residual": 1.7
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 613.0,
+      "trend": 390.3,
+      "seasonal": 230.6,
+      "residual": -7.9
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 604.0,
+      "trend": 389.7,
+      "seasonal": 140.0,
+      "residual": 74.3
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 260.0,
+      "trend": 389.3,
+      "seasonal": -112.1,
+      "residual": -17.2
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 298.0,
+      "trend": 389.6,
+      "seasonal": -111.9,
+      "residual": 20.3
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 275.0,
+      "trend": 390.9,
+      "seasonal": -109.7,
+      "residual": -6.2
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 323.0,
+      "trend": 393.1,
+      "seasonal": -68.1,
+      "residual": -2.0
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 427.0,
+      "trend": 395.8,
+      "seasonal": 39.9,
+      "residual": -8.7
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 783.0,
+      "trend": 398.5,
+      "seasonal": 225.5,
+      "residual": 159.0
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 540.0,
+      "trend": 400.5,
+      "seasonal": 134.5,
+      "residual": 5.0
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 297.0,
+      "trend": 401.7,
+      "seasonal": -111.9,
+      "residual": 7.2
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 292.0,
+      "trend": 402.6,
+      "seasonal": -116.8,
+      "residual": 6.2
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 299.0,
+      "trend": 402.3,
+      "seasonal": -103.4,
+      "residual": 0.1
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 350.0,
+      "trend": 400.2,
+      "seasonal": -70.7,
+      "residual": 20.5
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 448.0,
+      "trend": 397.1,
+      "seasonal": 49.7,
+      "residual": 1.3
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 602.0,
+      "trend": 393.6,
+      "seasonal": 229.0,
+      "residual": -20.6
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 524.0,
+      "trend": 390.0,
+      "seasonal": 116.8,
+      "residual": 17.3
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 278.0,
+      "trend": 387.1,
+      "seasonal": -99.4,
+      "residual": -9.7
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 239.0,
+      "trend": 384.9,
+      "seasonal": -123.6,
+      "residual": -22.3
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 306.0,
+      "trend": 382.8,
+      "seasonal": -102.5,
+      "residual": 25.7
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 291.0,
+      "trend": 381.2,
+      "seasonal": -74.6,
+      "residual": -15.6
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 523.0,
+      "trend": 379.9,
+      "seasonal": 61.1,
+      "residual": 82.0
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 626.0,
+      "trend": 378.9,
+      "seasonal": 232.1,
+      "residual": 14.9
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 475.0,
+      "trend": 378.8,
+      "seasonal": 95.3,
+      "residual": 0.9
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 275.0,
+      "trend": 378.8,
+      "seasonal": -83.7,
+      "residual": -20.1
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 254.0,
+      "trend": 378.7,
+      "seasonal": -130.8,
+      "residual": 6.1
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 267.0,
+      "trend": 379.4,
+      "seasonal": -100.1,
+      "residual": -12.4
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 306.0,
+      "trend": 380.8,
+      "seasonal": -79.2,
+      "residual": 4.4
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 456.0,
+      "trend": 383.1,
+      "seasonal": 73.0,
+      "residual": -0.1
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 619.0,
+      "trend": 385.3,
+      "seasonal": 236.9,
+      "residual": -3.2
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 450.0,
+      "trend": 387.5,
+      "seasonal": 71.5,
+      "residual": -9.0
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 339.0,
+      "trend": 389.8,
+      "seasonal": -67.3,
+      "residual": 16.5
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 255.0,
+      "trend": 392.1,
+      "seasonal": -137.5,
+      "residual": 0.4
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 294.0,
+      "trend": 394.5,
+      "seasonal": -98.7,
+      "residual": -1.9
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 311.0,
+      "trend": 396.9,
+      "seasonal": -83.9,
+      "residual": -2.0
+    }
+  ],
+  "WMT-AUT-09": [
+    {
+      "date": "2012-09-03",
+      "observed": 149.0,
+      "trend": 178.9,
+      "seasonal": -33.8,
+      "residual": 3.9
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 123.0,
+      "trend": 179.0,
+      "seasonal": -52.1,
+      "residual": -3.9
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 134.0,
+      "trend": 182.4,
+      "seasonal": -42.1,
+      "residual": -6.3
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 151.0,
+      "trend": 187.6,
+      "seasonal": -27.0,
+      "residual": -9.6
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 244.0,
+      "trend": 191.8,
+      "seasonal": 16.3,
+      "residual": 35.8
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 323.0,
+      "trend": 195.8,
+      "seasonal": 96.5,
+      "residual": 30.7
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 279.0,
+      "trend": 200.3,
+      "seasonal": 38.5,
+      "residual": 40.2
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 183.0,
+      "trend": 205.6,
+      "seasonal": -31.8,
+      "residual": 9.2
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 161.0,
+      "trend": 210.9,
+      "seasonal": -50.1,
+      "residual": 0.2
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 171.0,
+      "trend": 211.3,
+      "seasonal": -43.0,
+      "residual": 2.7
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 191.0,
+      "trend": 207.3,
+      "seasonal": -27.0,
+      "residual": 10.7
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 184.0,
+      "trend": 203.1,
+      "seasonal": 20.5,
+      "residual": -39.7
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 250.0,
+      "trend": 199.2,
+      "seasonal": 88.7,
+      "residual": -37.9
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 203.0,
+      "trend": 195.6,
+      "seasonal": 39.3,
+      "residual": -31.9
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 150.0,
+      "trend": 191.7,
+      "seasonal": -31.5,
+      "residual": -10.2
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 143.0,
+      "trend": 186.8,
+      "seasonal": -45.2,
+      "residual": 1.4
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 139.0,
+      "trend": 183.0,
+      "seasonal": -44.2,
+      "residual": 0.1
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 151.0,
+      "trend": 181.6,
+      "seasonal": -24.7,
+      "residual": -5.9
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 208.0,
+      "trend": 180.6,
+      "seasonal": 25.1,
+      "residual": 2.3
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 256.0,
+      "trend": 179.7,
+      "seasonal": 76.8,
+      "residual": -0.4
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 220.0,
+      "trend": 178.6,
+      "seasonal": 42.0,
+      "residual": -0.6
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 148.0,
+      "trend": 177.6,
+      "seasonal": -32.9,
+      "residual": 3.3
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 132.0,
+      "trend": 176.7,
+      "seasonal": -40.9,
+      "residual": -3.8
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 131.0,
+      "trend": 176.0,
+      "seasonal": -46.6,
+      "residual": 1.6
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 154.0,
+      "trend": 175.6,
+      "seasonal": -24.0,
+      "residual": 2.4
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 195.0,
+      "trend": 175.4,
+      "seasonal": 27.9,
+      "residual": -8.3
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 282.0,
+      "trend": 175.4,
+      "seasonal": 78.7,
+      "residual": 27.9
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 210.0,
+      "trend": 175.8,
+      "seasonal": 34.2,
+      "residual": 0.1
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 139.0,
+      "trend": 176.4,
+      "seasonal": -32.0,
+      "residual": -5.4
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 148.0,
+      "trend": 177.3,
+      "seasonal": -39.8,
+      "residual": 10.6
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 126.0,
+      "trend": 178.5,
+      "seasonal": -44.0,
+      "residual": -8.5
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 154.0,
+      "trend": 179.8,
+      "seasonal": -23.2,
+      "residual": -2.6
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 220.0,
+      "trend": 180.9,
+      "seasonal": 28.5,
+      "residual": 10.6
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 262.0,
+      "trend": 181.8,
+      "seasonal": 78.8,
+      "residual": 1.4
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 208.0,
+      "trend": 182.4,
+      "seasonal": 29.1,
+      "residual": -3.5
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 157.0,
+      "trend": 182.7,
+      "seasonal": -31.6,
+      "residual": 5.9
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 140.0,
+      "trend": 182.3,
+      "seasonal": -41.2,
+      "residual": -1.1
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 172.0,
+      "trend": 181.4,
+      "seasonal": -39.4,
+      "residual": 30.1
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 160.0,
+      "trend": 180.4,
+      "seasonal": -23.0,
+      "residual": 2.6
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 208.0,
+      "trend": 179.8,
+      "seasonal": 26.1,
+      "residual": 2.1
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 298.0,
+      "trend": 179.2,
+      "seasonal": 82.4,
+      "residual": 36.4
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 196.0,
+      "trend": 178.5,
+      "seasonal": 29.7,
+      "residual": -12.2
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 143.0,
+      "trend": 177.7,
+      "seasonal": -33.9,
+      "residual": -0.8
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 133.0,
+      "trend": 177.0,
+      "seasonal": -46.3,
+      "residual": 2.3
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 146.0,
+      "trend": 176.7,
+      "seasonal": -33.8,
+      "residual": 3.1
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 153.0,
+      "trend": 176.9,
+      "seasonal": -23.3,
+      "residual": -0.6
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 201.0,
+      "trend": 177.3,
+      "seasonal": 23.2,
+      "residual": 0.6
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 251.0,
+      "trend": 177.5,
+      "seasonal": 86.6,
+      "residual": -13.1
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 211.0,
+      "trend": 177.6,
+      "seasonal": 30.3,
+      "residual": 3.1
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 147.0,
+      "trend": 177.8,
+      "seasonal": -36.7,
+      "residual": 5.9
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 122.0,
+      "trend": 178.4,
+      "seasonal": -51.1,
+      "residual": -5.3
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 152.0,
+      "trend": 179.1,
+      "seasonal": -27.9,
+      "residual": 0.8
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 155.0,
+      "trend": 179.7,
+      "seasonal": -23.3,
+      "residual": -1.4
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 197.0,
+      "trend": 180.3,
+      "seasonal": 19.7,
+      "residual": -3.0
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 278.0,
+      "trend": 180.8,
+      "seasonal": 91.0,
+      "residual": 6.2
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 215.0,
+      "trend": 181.4,
+      "seasonal": 31.6,
+      "residual": 2.0
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 137.0,
+      "trend": 182.0,
+      "seasonal": -39.9,
+      "residual": -5.1
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 129.0,
+      "trend": 182.5,
+      "seasonal": -56.0,
+      "residual": 2.5
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 159.0,
+      "trend": 183.1,
+      "seasonal": -22.2,
+      "residual": -1.9
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 161.0,
+      "trend": 183.7,
+      "seasonal": -23.4,
+      "residual": 0.8
+    }
+  ],
+  "WMT-BAK-10": [
+    {
+      "date": "2012-09-03",
+      "observed": 406.0,
+      "trend": 591.2,
+      "seasonal": -165.3,
+      "residual": -19.9
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 370.0,
+      "trend": 586.1,
+      "seasonal": -196.5,
+      "residual": -19.6
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 430.0,
+      "trend": 581.5,
+      "seasonal": -148.2,
+      "residual": -3.3
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 465.0,
+      "trend": 578.4,
+      "seasonal": -126.3,
+      "residual": 12.9
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 943.0,
+      "trend": 583.3,
+      "seasonal": 89.5,
+      "residual": 270.2
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 1322.0,
+      "trend": 586.4,
+      "seasonal": 364.5,
+      "residual": 371.1
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 997.0,
+      "trend": 577.9,
+      "seasonal": 182.3,
+      "residual": 236.9
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 572.0,
+      "trend": 575.6,
+      "seasonal": -171.0,
+      "residual": 167.5
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 617.0,
+      "trend": 574.7,
+      "seasonal": -203.8,
+      "residual": 246.1
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 674.0,
+      "trend": 571.0,
+      "seasonal": -130.9,
+      "residual": 233.9
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 858.0,
+      "trend": 562.9,
+      "seasonal": -128.7,
+      "residual": 423.8
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 658.0,
+      "trend": 563.2,
+      "seasonal": 92.9,
+      "residual": 1.9
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 803.0,
+      "trend": 564.4,
+      "seasonal": 371.1,
+      "residual": -132.5
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 727.0,
+      "trend": 565.5,
+      "seasonal": 162.9,
+      "residual": -1.4
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 389.0,
+      "trend": 566.9,
+      "seasonal": -172.3,
+      "residual": -5.6
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 366.0,
+      "trend": 568.8,
+      "seasonal": -209.2,
+      "residual": 6.4
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 452.0,
+      "trend": 571.0,
+      "seasonal": -117.8,
+      "residual": -1.1
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 426.0,
+      "trend": 572.6,
+      "seasonal": -136.0,
+      "residual": -10.6
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 687.0,
+      "trend": 574.1,
+      "seasonal": 100.2,
+      "residual": 12.7
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 966.0,
+      "trend": 574.9,
+      "seasonal": 388.2,
+      "residual": 2.8
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 615.0,
+      "trend": 574.3,
+      "seasonal": 141.9,
+      "residual": -101.2
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 418.0,
+      "trend": 571.8,
+      "seasonal": -167.2,
+      "residual": 13.4
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 356.0,
+      "trend": 567.9,
+      "seasonal": -205.1,
+      "residual": -6.8
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 489.0,
+      "trend": 563.1,
+      "seasonal": -108.1,
+      "residual": 33.9
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 435.0,
+      "trend": 558.0,
+      "seasonal": -138.2,
+      "residual": 15.2
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 648.0,
+      "trend": 552.9,
+      "seasonal": 116.4,
+      "residual": -21.3
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 876.0,
+      "trend": 548.2,
+      "seasonal": 342.1,
+      "residual": -14.3
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 641.0,
+      "trend": 544.7,
+      "seasonal": 146.8,
+      "residual": -50.5
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 387.0,
+      "trend": 543.3,
+      "seasonal": -164.0,
+      "residual": 7.7
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 350.0,
+      "trend": 545.8,
+      "seasonal": -201.4,
+      "residual": 5.6
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 422.0,
+      "trend": 550.9,
+      "seasonal": -105.2,
+      "residual": -23.7
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 405.0,
+      "trend": 557.4,
+      "seasonal": -127.2,
+      "residual": -25.2
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 734.0,
+      "trend": 565.2,
+      "seasonal": 126.0,
+      "residual": 42.8
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 1009.0,
+      "trend": 573.3,
+      "seasonal": 314.6,
+      "residual": 121.1
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 749.0,
+      "trend": 580.3,
+      "seasonal": 156.0,
+      "residual": 12.7
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 398.0,
+      "trend": 586.8,
+      "seasonal": -159.9,
+      "residual": -28.9
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 470.0,
+      "trend": 592.8,
+      "seasonal": -200.8,
+      "residual": 78.0
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 511.0,
+      "trend": 596.5,
+      "seasonal": -116.1,
+      "residual": 30.6
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 488.0,
+      "trend": 597.8,
+      "seasonal": -117.0,
+      "residual": 7.2
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 720.0,
+      "trend": 598.5,
+      "seasonal": 119.4,
+      "residual": 2.1
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 879.0,
+      "trend": 598.4,
+      "seasonal": 294.5,
+      "residual": -13.9
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 790.0,
+      "trend": 596.5,
+      "seasonal": 184.4,
+      "residual": 9.0
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 448.0,
+      "trend": 593.6,
+      "seasonal": -153.5,
+      "residual": 7.9
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 378.0,
+      "trend": 590.9,
+      "seasonal": -196.8,
+      "residual": -16.2
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 456.0,
+      "trend": 587.7,
+      "seasonal": -138.5,
+      "residual": 6.8
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 481.0,
+      "trend": 583.5,
+      "seasonal": -105.3,
+      "residual": 2.7
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 792.0,
+      "trend": 579.2,
+      "seasonal": 112.6,
+      "residual": 100.2
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 859.0,
+      "trend": 575.1,
+      "seasonal": 275.0,
+      "residual": 8.9
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 870.0,
+      "trend": 571.7,
+      "seasonal": 208.9,
+      "residual": 89.4
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 414.0,
+      "trend": 568.5,
+      "seasonal": -145.0,
+      "residual": -9.5
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 365.0,
+      "trend": 565.6,
+      "seasonal": -192.5,
+      "residual": -8.1
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 393.0,
+      "trend": 564.6,
+      "seasonal": -161.4,
+      "residual": -10.1
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 471.0,
+      "trend": 566.2,
+      "seasonal": -93.3,
+      "residual": -2.0
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 668.0,
+      "trend": 570.7,
+      "seasonal": 104.4,
+      "residual": -7.1
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 1009.0,
+      "trend": 575.1,
+      "seasonal": 257.8,
+      "residual": 176.1
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 805.0,
+      "trend": 579.5,
+      "seasonal": 232.1,
+      "residual": -6.6
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 454.0,
+      "trend": 584.0,
+      "seasonal": -135.5,
+      "residual": 5.5
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 411.0,
+      "trend": 588.7,
+      "seasonal": -187.3,
+      "residual": 9.6
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 406.0,
+      "trend": 593.4,
+      "seasonal": -185.9,
+      "residual": -1.5
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 514.0,
+      "trend": 598.3,
+      "seasonal": -81.5,
+      "residual": -2.7
+    }
+  ],
+  "WMT-BEV-02": [
+    {
+      "date": "2012-09-03",
+      "observed": 2184.0,
+      "trend": 2856.8,
+      "seasonal": -681.9,
+      "residual": 9.1
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 2051.0,
+      "trend": 2846.1,
+      "seasonal": -791.5,
+      "residual": -3.6
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 2107.0,
+      "trend": 2820.2,
+      "seasonal": -670.5,
+      "residual": -42.8
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 2405.0,
+      "trend": 2784.3,
+      "seasonal": -415.3,
+      "residual": 36.0
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 4154.0,
+      "trend": 2761.9,
+      "seasonal": 292.0,
+      "residual": 1100.0
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 5760.0,
+      "trend": 2773.6,
+      "seasonal": 1575.9,
+      "residual": 1410.5
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 4787.0,
+      "trend": 2762.8,
+      "seasonal": 667.5,
+      "residual": 1356.7
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 3013.0,
+      "trend": 2740.2,
+      "seasonal": -651.5,
+      "residual": 924.3
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 2746.0,
+      "trend": 2722.6,
+      "seasonal": -753.0,
+      "residual": 776.3
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 2904.0,
+      "trend": 2742.2,
+      "seasonal": -694.7,
+      "residual": 856.5
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 3586.0,
+      "trend": 2715.1,
+      "seasonal": -412.8,
+      "residual": 1283.7
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 3026.0,
+      "trend": 2647.4,
+      "seasonal": 318.8,
+      "residual": 59.8
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 4068.0,
+      "trend": 2617.6,
+      "seasonal": 1435.5,
+      "residual": 14.9
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 3189.0,
+      "trend": 2605.9,
+      "seasonal": 719.7,
+      "residual": -136.6
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 1922.0,
+      "trend": 2598.0,
+      "seasonal": -625.1,
+      "residual": -50.8
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 1861.0,
+      "trend": 2593.6,
+      "seasonal": -709.5,
+      "residual": -23.1
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 1956.0,
+      "trend": 2598.2,
+      "seasonal": -716.6,
+      "residual": 74.4
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 2196.0,
+      "trend": 2610.1,
+      "seasonal": -394.9,
+      "residual": -19.2
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 2926.0,
+      "trend": 2621.3,
+      "seasonal": 316.3,
+      "residual": -11.6
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 3790.0,
+      "trend": 2626.2,
+      "seasonal": 1361.3,
+      "residual": -197.5
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 3518.0,
+      "trend": 2623.3,
+      "seasonal": 762.6,
+      "residual": 132.1
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 2163.0,
+      "trend": 2617.0,
+      "seasonal": -634.9,
+      "residual": 180.8
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 1995.0,
+      "trend": 2611.3,
+      "seasonal": -701.7,
+      "residual": 85.5
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 1762.0,
+      "trend": 2608.7,
+      "seasonal": -731.1,
+      "residual": -115.6
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 2198.0,
+      "trend": 2607.7,
+      "seasonal": -383.5,
+      "residual": -26.2
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 2794.0,
+      "trend": 2605.7,
+      "seasonal": 293.4,
+      "residual": -105.1
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 4415.0,
+      "trend": 2604.6,
+      "seasonal": 1405.8,
+      "residual": 404.6
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 3423.0,
+      "trend": 2611.3,
+      "seasonal": 835.9,
+      "residual": -24.2
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 1915.0,
+      "trend": 2626.7,
+      "seasonal": -689.1,
+      "residual": -22.5
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 1925.0,
+      "trend": 2648.1,
+      "seasonal": -757.9,
+      "residual": 34.8
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 1931.0,
+      "trend": 2669.3,
+      "seasonal": -742.6,
+      "residual": 4.3
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 2346.0,
+      "trend": 2686.0,
+      "seasonal": -342.5,
+      "residual": 2.4
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 3094.0,
+      "trend": 2698.3,
+      "seasonal": 292.0,
+      "residual": 103.8
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 4160.0,
+      "trend": 2708.5,
+      "seasonal": 1494.3,
+      "residual": -42.8
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 3594.0,
+      "trend": 2714.2,
+      "seasonal": 791.5,
+      "residual": 88.3
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 1927.0,
+      "trend": 2715.4,
+      "seasonal": -734.8,
+      "residual": -53.6
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 1832.0,
+      "trend": 2711.9,
+      "seasonal": -826.5,
+      "residual": -53.4
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 2031.0,
+      "trend": 2699.9,
+      "seasonal": -745.4,
+      "residual": 76.5
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 2464.0,
+      "trend": 2681.3,
+      "seasonal": -317.0,
+      "residual": 99.7
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 2892.0,
+      "trend": 2661.4,
+      "seasonal": 291.4,
+      "residual": -60.8
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 4363.0,
+      "trend": 2641.7,
+      "seasonal": 1639.2,
+      "residual": 82.1
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 2828.0,
+      "trend": 2624.6,
+      "seasonal": 720.5,
+      "residual": -517.0
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 1780.0,
+      "trend": 2606.4,
+      "seasonal": -720.5,
+      "residual": -105.9
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 1688.0,
+      "trend": 2588.8,
+      "seasonal": -865.6,
+      "residual": -35.2
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 1796.0,
+      "trend": 2577.2,
+      "seasonal": -786.2,
+      "residual": 5.1
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 2161.0,
+      "trend": 2571.8,
+      "seasonal": -322.2,
+      "residual": -88.6
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 2993.0,
+      "trend": 2574.5,
+      "seasonal": 277.9,
+      "residual": 140.6
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 3728.0,
+      "trend": 2586.5,
+      "seasonal": 1775.3,
+      "residual": -633.9
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 3150.0,
+      "trend": 2599.6,
+      "seasonal": 658.8,
+      "residual": -108.3
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 1961.0,
+      "trend": 2609.5,
+      "seasonal": -697.7,
+      "residual": 49.2
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 1651.0,
+      "trend": 2618.2,
+      "seasonal": -887.6,
+      "residual": -79.6
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 1831.0,
+      "trend": 2626.5,
+      "seasonal": -835.2,
+      "residual": 39.7
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 2471.0,
+      "trend": 2636.0,
+      "seasonal": -340.2,
+      "residual": 175.2
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 2834.0,
+      "trend": 2641.3,
+      "seasonal": 264.6,
+      "residual": -71.9
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 4528.0,
+      "trend": 2641.6,
+      "seasonal": 1909.2,
+      "residual": -22.8
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 3294.0,
+      "trend": 2640.5,
+      "seasonal": 593.7,
+      "residual": 59.7
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 1994.0,
+      "trend": 2638.9,
+      "seasonal": -664.1,
+      "residual": 19.1
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 1827.0,
+      "trend": 2636.9,
+      "seasonal": -902.3,
+      "residual": 92.4
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 1702.0,
+      "trend": 2634.4,
+      "seasonal": -889.1,
+      "residual": -43.3
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 2202.0,
+      "trend": 2630.9,
+      "seasonal": -358.6,
+      "residual": -70.3
+    }
+  ],
+  "WMT-ELC-05": [
+    {
+      "date": "2012-09-03",
+      "observed": 170.0,
+      "trend": 229.1,
+      "seasonal": -54.8,
+      "residual": -4.2
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 181.0,
+      "trend": 228.9,
+      "seasonal": -52.1,
+      "residual": 4.3
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 176.0,
+      "trend": 229.1,
+      "seasonal": -59.3,
+      "residual": 6.2
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 172.0,
+      "trend": 230.1,
+      "seasonal": -47.1,
+      "residual": -11.1
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 308.0,
+      "trend": 231.6,
+      "seasonal": 24.8,
+      "residual": 51.6
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 357.0,
+      "trend": 233.4,
+      "seasonal": 138.0,
+      "residual": -14.4
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 291.0,
+      "trend": 235.2,
+      "seasonal": 50.6,
+      "residual": 5.2
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 227.0,
+      "trend": 236.1,
+      "seasonal": -53.3,
+      "residual": 44.2
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 189.0,
+      "trend": 236.5,
+      "seasonal": -55.0,
+      "residual": 7.5
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 246.0,
+      "trend": 237.2,
+      "seasonal": -58.6,
+      "residual": 67.4
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 245.0,
+      "trend": 237.4,
+      "seasonal": -43.7,
+      "residual": 51.4
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 213.0,
+      "trend": 237.0,
+      "seasonal": 32.1,
+      "residual": -56.1
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 362.0,
+      "trend": 235.8,
+      "seasonal": 122.7,
+      "residual": 3.5
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 289.0,
+      "trend": 233.5,
+      "seasonal": 52.5,
+      "residual": 2.9
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 180.0,
+      "trend": 231.0,
+      "seasonal": -52.3,
+      "residual": 1.3
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 153.0,
+      "trend": 228.7,
+      "seasonal": -58.1,
+      "residual": -17.6
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 163.0,
+      "trend": 226.7,
+      "seasonal": -58.2,
+      "residual": -5.5
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 188.0,
+      "trend": 225.1,
+      "seasonal": -39.6,
+      "residual": 2.5
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 269.0,
+      "trend": 224.1,
+      "seasonal": 44.4,
+      "residual": 0.5
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 333.0,
+      "trend": 223.5,
+      "seasonal": 111.9,
+      "residual": -2.4
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 272.0,
+      "trend": 223.4,
+      "seasonal": 52.4,
+      "residual": -3.7
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 175.0,
+      "trend": 223.1,
+      "seasonal": -50.8,
+      "residual": 2.7
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 164.0,
+      "trend": 222.5,
+      "seasonal": -61.1,
+      "residual": 2.7
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 168.0,
+      "trend": 221.2,
+      "seasonal": -57.2,
+      "residual": 4.0
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 189.0,
+      "trend": 219.5,
+      "seasonal": -34.8,
+      "residual": 4.3
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 255.0,
+      "trend": 217.5,
+      "seasonal": 39.6,
+      "residual": -2.1
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 369.0,
+      "trend": 215.5,
+      "seasonal": 110.5,
+      "residual": 43.0
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 268.0,
+      "trend": 213.5,
+      "seasonal": 48.7,
+      "residual": 5.8
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 153.0,
+      "trend": 211.7,
+      "seasonal": -47.7,
+      "residual": -11.0
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 146.0,
+      "trend": 210.5,
+      "seasonal": -60.7,
+      "residual": -3.7
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 151.0,
+      "trend": 210.4,
+      "seasonal": -50.3,
+      "residual": -9.1
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 177.0,
+      "trend": 211.8,
+      "seasonal": -38.0,
+      "residual": 3.2
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 247.0,
+      "trend": 214.4,
+      "seasonal": 38.7,
+      "residual": -6.0
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 312.0,
+      "trend": 217.2,
+      "seasonal": 111.8,
+      "residual": -17.0
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 268.0,
+      "trend": 220.0,
+      "seasonal": 42.1,
+      "residual": 5.9
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 182.0,
+      "trend": 222.5,
+      "seasonal": -44.5,
+      "residual": 3.9
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 176.0,
+      "trend": 224.5,
+      "seasonal": -62.5,
+      "residual": 14.0
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 188.0,
+      "trend": 226.0,
+      "seasonal": -45.9,
+      "residual": 7.9
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 181.0,
+      "trend": 226.7,
+      "seasonal": -41.1,
+      "residual": -4.6
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 270.0,
+      "trend": 226.5,
+      "seasonal": 36.9,
+      "residual": 6.5
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 348.0,
+      "trend": 225.6,
+      "seasonal": 122.4,
+      "residual": 0.1
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 250.0,
+      "trend": 224.2,
+      "seasonal": 32.9,
+      "residual": -7.1
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 186.0,
+      "trend": 222.8,
+      "seasonal": -41.1,
+      "residual": 4.4
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 150.0,
+      "trend": 221.6,
+      "seasonal": -65.7,
+      "residual": -5.9
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 182.0,
+      "trend": 220.7,
+      "seasonal": -46.1,
+      "residual": 7.4
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 170.0,
+      "trend": 220.1,
+      "seasonal": -42.5,
+      "residual": -7.5
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 257.0,
+      "trend": 219.9,
+      "seasonal": 34.9,
+      "residual": 2.2
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 350.0,
+      "trend": 220.2,
+      "seasonal": 137.1,
+      "residual": -7.3
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 246.0,
+      "trend": 220.9,
+      "seasonal": 22.8,
+      "residual": 2.3
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 179.0,
+      "trend": 221.9,
+      "seasonal": -37.8,
+      "residual": -5.1
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 153.0,
+      "trend": 223.0,
+      "seasonal": -69.3,
+      "residual": -0.7
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 176.0,
+      "trend": 224.2,
+      "seasonal": -46.9,
+      "residual": -1.3
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 195.0,
+      "trend": 225.3,
+      "seasonal": -44.8,
+      "residual": 14.5
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 255.0,
+      "trend": 225.7,
+      "seasonal": 32.8,
+      "residual": -3.5
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 386.0,
+      "trend": 226.0,
+      "seasonal": 153.5,
+      "residual": 6.5
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 239.0,
+      "trend": 226.3,
+      "seasonal": 12.6,
+      "residual": 0.1
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 193.0,
+      "trend": 226.4,
+      "seasonal": -34.8,
+      "residual": 1.4
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 155.0,
+      "trend": 226.6,
+      "seasonal": -73.2,
+      "residual": 1.6
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 175.0,
+      "trend": 226.6,
+      "seasonal": -48.6,
+      "residual": -3.0
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 177.0,
+      "trend": 226.6,
+      "seasonal": -46.5,
+      "residual": -3.0
+    }
+  ],
+  "WMT-GRO-01": [
+    {
+      "date": "2012-09-03",
+      "observed": 4077.0,
+      "trend": 5080.1,
+      "seasonal": -1102.0,
+      "residual": 98.9
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 3350.0,
+      "trend": 5125.8,
+      "seasonal": -1595.3,
+      "residual": -180.5
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 4180.0,
+      "trend": 5177.8,
+      "seasonal": -1087.8,
+      "residual": 90.0
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 4387.0,
+      "trend": 5227.0,
+      "seasonal": -827.0,
+      "residual": -12.9
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 8509.0,
+      "trend": 5279.5,
+      "seasonal": 556.8,
+      "residual": 2672.7
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 10746.0,
+      "trend": 5256.1,
+      "seasonal": 2904.0,
+      "residual": 2585.9
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 8750.0,
+      "trend": 5223.7,
+      "seasonal": 1126.2,
+      "residual": 2400.1
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 5412.0,
+      "trend": 5224.2,
+      "seasonal": -1147.1,
+      "residual": 1334.9
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 5507.0,
+      "trend": 5216.2,
+      "seasonal": -1553.5,
+      "residual": 1844.3
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 5708.0,
+      "trend": 5258.4,
+      "seasonal": -1101.2,
+      "residual": 1550.8
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 5845.0,
+      "trend": 5289.2,
+      "seasonal": -796.5,
+      "residual": 1352.3
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 5880.0,
+      "trend": 5212.0,
+      "seasonal": 636.6,
+      "residual": 31.4
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 6817.0,
+      "trend": 5162.3,
+      "seasonal": 2929.2,
+      "residual": -1274.6
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 6154.0,
+      "trend": 5123.5,
+      "seasonal": 1039.8,
+      "residual": -9.3
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 3748.0,
+      "trend": 5086.1,
+      "seasonal": -1208.5,
+      "residual": -129.6
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 3611.0,
+      "trend": 5048.5,
+      "seasonal": -1487.7,
+      "residual": 50.2
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 3914.0,
+      "trend": 5014.1,
+      "seasonal": -1162.8,
+      "residual": 62.7
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 4202.0,
+      "trend": 4985.8,
+      "seasonal": -764.0,
+      "residual": -19.8
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 5698.0,
+      "trend": 4962.2,
+      "seasonal": 765.0,
+      "residual": -29.1
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 7770.0,
+      "trend": 4940.0,
+      "seasonal": 2858.5,
+      "residual": -28.5
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 5853.0,
+      "trend": 4919.9,
+      "seasonal": 985.4,
+      "residual": -52.3
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 3670.0,
+      "trend": 4904.8,
+      "seasonal": -1250.5,
+      "residual": 15.7
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 3476.0,
+      "trend": 4895.0,
+      "seasonal": -1449.9,
+      "residual": 30.9
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 3527.0,
+      "trend": 4888.4,
+      "seasonal": -1282.3,
+      "residual": -79.0
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 4103.0,
+      "trend": 4882.0,
+      "seasonal": -754.8,
+      "residual": -24.2
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 5683.0,
+      "trend": 4874.9,
+      "seasonal": 812.7,
+      "residual": -4.6
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 8116.0,
+      "trend": 4873.2,
+      "seasonal": 3044.8,
+      "residual": 198.0
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 5738.0,
+      "trend": 4881.8,
+      "seasonal": 959.1,
+      "residual": -102.9
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 3593.0,
+      "trend": 4900.3,
+      "seasonal": -1223.8,
+      "residual": -83.5
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 3367.0,
+      "trend": 4932.7,
+      "seasonal": -1533.1,
+      "residual": -32.6
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 3338.0,
+      "trend": 4979.3,
+      "seasonal": -1319.8,
+      "residual": -321.5
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 4293.0,
+      "trend": 5031.6,
+      "seasonal": -727.0,
+      "residual": -11.6
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 5953.0,
+      "trend": 5085.6,
+      "seasonal": 806.1,
+      "residual": 61.3
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 9003.0,
+      "trend": 5140.8,
+      "seasonal": 3031.0,
+      "residual": 831.2
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 6231.0,
+      "trend": 5194.9,
+      "seasonal": 974.7,
+      "residual": 61.4
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 4244.0,
+      "trend": 5237.8,
+      "seasonal": -1231.6,
+      "residual": 237.8
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 3673.0,
+      "trend": 5260.6,
+      "seasonal": -1581.1,
+      "residual": -6.5
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 4074.0,
+      "trend": 5257.1,
+      "seasonal": -1296.5,
+      "residual": 113.4
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 4507.0,
+      "trend": 5227.2,
+      "seasonal": -685.0,
+      "residual": -35.3
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 6874.0,
+      "trend": 5181.8,
+      "seasonal": 885.6,
+      "residual": 806.6
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 8160.0,
+      "trend": 5136.3,
+      "seasonal": 2910.3,
+      "residual": 113.4
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 6085.0,
+      "trend": 5091.6,
+      "seasonal": 945.9,
+      "residual": 47.6
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 3665.0,
+      "trend": 5049.9,
+      "seasonal": -1250.3,
+      "residual": -134.6
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 3275.0,
+      "trend": 5012.2,
+      "seasonal": -1555.4,
+      "residual": -181.8
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 3753.0,
+      "trend": 4991.1,
+      "seasonal": -1200.8,
+      "residual": -37.3
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 4437.0,
+      "trend": 4992.3,
+      "seasonal": -696.2,
+      "residual": 140.8
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 5644.0,
+      "trend": 5005.7,
+      "seasonal": 958.6,
+      "residual": -320.3
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 7783.0,
+      "trend": 5024.9,
+      "seasonal": 2781.4,
+      "residual": -23.3
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 6945.0,
+      "trend": 5047.6,
+      "seasonal": 920.2,
+      "residual": 977.3
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 3841.0,
+      "trend": 5064.4,
+      "seasonal": -1275.9,
+      "residual": 52.5
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 3665.0,
+      "trend": 5071.9,
+      "seasonal": -1530.5,
+      "residual": 123.6
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 4029.0,
+      "trend": 5071.5,
+      "seasonal": -1105.7,
+      "residual": 63.2
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 4393.0,
+      "trend": 5057.1,
+      "seasonal": -707.1,
+      "residual": 43.0
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 6217.0,
+      "trend": 5006.0,
+      "seasonal": 1030.4,
+      "residual": 180.6
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 7579.0,
+      "trend": 4949.8,
+      "seasonal": 2640.8,
+      "residual": -11.6
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 5768.0,
+      "trend": 4891.1,
+      "seasonal": 893.4,
+      "residual": -16.5
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 3543.0,
+      "trend": 4830.3,
+      "seasonal": -1300.7,
+      "residual": 13.4
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 3292.0,
+      "trend": 4767.9,
+      "seasonal": -1492.6,
+      "residual": 16.7
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 3679.0,
+      "trend": 4704.0,
+      "seasonal": -1010.7,
+      "residual": -14.4
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 3861.0,
+      "trend": 4638.8,
+      "seasonal": -722.7,
+      "residual": -55.1
+    }
+  ],
+  "WMT-HLT-07": [
+    {
+      "date": "2012-09-03",
+      "observed": 698.0,
+      "trend": 929.3,
+      "seasonal": -220.2,
+      "residual": -11.1
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 578.0,
+      "trend": 934.5,
+      "seasonal": -304.9,
+      "residual": -51.6
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 680.0,
+      "trend": 955.0,
+      "seasonal": -248.9,
+      "residual": -26.1
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 802.0,
+      "trend": 991.0,
+      "seasonal": -174.1,
+      "residual": -14.9
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 1549.0,
+      "trend": 1026.1,
+      "seasonal": 129.1,
+      "residual": 393.8
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 2174.0,
+      "trend": 1061.7,
+      "seasonal": 620.1,
+      "residual": 492.2
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 1592.0,
+      "trend": 1100.4,
+      "seasonal": 201.7,
+      "residual": 289.9
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 1000.0,
+      "trend": 1141.1,
+      "seasonal": -227.4,
+      "residual": 86.2
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 857.0,
+      "trend": 1146.8,
+      "seasonal": -304.2,
+      "residual": 14.4
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 1119.0,
+      "trend": 1113.5,
+      "seasonal": -241.6,
+      "residual": 247.1
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 1258.0,
+      "trend": 1085.8,
+      "seasonal": -178.9,
+      "residual": 351.1
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 997.0,
+      "trend": 1050.4,
+      "seasonal": 135.6,
+      "residual": -189.0
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 1481.0,
+      "trend": 1015.6,
+      "seasonal": 622.2,
+      "residual": -156.8
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 1035.0,
+      "trend": 975.5,
+      "seasonal": 183.3,
+      "residual": -123.9
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 679.0,
+      "trend": 926.3,
+      "seasonal": -228.5,
+      "residual": -18.8
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 605.0,
+      "trend": 910.7,
+      "seasonal": -300.6,
+      "residual": -5.2
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 697.0,
+      "trend": 910.8,
+      "seasonal": -237.3,
+      "residual": 23.5
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 709.0,
+      "trend": 910.0,
+      "seasonal": -181.6,
+      "residual": -19.4
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 1068.0,
+      "trend": 908.6,
+      "seasonal": 153.4,
+      "residual": 6.0
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 1555.0,
+      "trend": 907.2,
+      "seasonal": 634.8,
+      "residual": 13.1
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 1064.0,
+      "trend": 904.9,
+      "seasonal": 158.9,
+      "residual": 0.2
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 656.0,
+      "trend": 901.0,
+      "seasonal": -228.8,
+      "residual": -16.2
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 616.0,
+      "trend": 896.0,
+      "seasonal": -299.3,
+      "residual": 19.3
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 656.0,
+      "trend": 890.9,
+      "seasonal": -236.7,
+      "residual": 1.8
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 739.0,
+      "trend": 886.0,
+      "seasonal": -171.1,
+      "residual": 24.1
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 1048.0,
+      "trend": 882.1,
+      "seasonal": 178.9,
+      "residual": -13.0
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 1417.0,
+      "trend": 879.4,
+      "seasonal": 577.5,
+      "residual": -39.9
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 1158.0,
+      "trend": 878.2,
+      "seasonal": 166.4,
+      "residual": 113.4
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 667.0,
+      "trend": 878.3,
+      "seasonal": -218.5,
+      "residual": 7.3
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 553.0,
+      "trend": 880.5,
+      "seasonal": -297.1,
+      "residual": -30.4
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 622.0,
+      "trend": 886.0,
+      "seasonal": -252.5,
+      "residual": -11.5
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 726.0,
+      "trend": 895.5,
+      "seasonal": -157.3,
+      "residual": -12.2
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 1122.0,
+      "trend": 907.2,
+      "seasonal": 195.0,
+      "residual": 19.8
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 1460.0,
+      "trend": 919.0,
+      "seasonal": 562.6,
+      "residual": -21.6
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 1096.0,
+      "trend": 930.1,
+      "seasonal": 170.4,
+      "residual": -4.5
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 768.0,
+      "trend": 940.3,
+      "seasonal": -219.1,
+      "residual": 46.8
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 674.0,
+      "trend": 947.4,
+      "seasonal": -302.6,
+      "residual": 29.2
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 674.0,
+      "trend": 949.7,
+      "seasonal": -255.3,
+      "residual": -20.4
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 908.0,
+      "trend": 948.6,
+      "seasonal": -150.0,
+      "residual": 109.4
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 1161.0,
+      "trend": 946.1,
+      "seasonal": 190.5,
+      "residual": 24.3
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 1334.0,
+      "trend": 942.4,
+      "seasonal": 571.4,
+      "residual": -179.8
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 1127.0,
+      "trend": 937.9,
+      "seasonal": 164.1,
+      "residual": 25.0
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 676.0,
+      "trend": 934.1,
+      "seasonal": -225.6,
+      "residual": -32.5
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 611.0,
+      "trend": 930.3,
+      "seasonal": -299.8,
+      "residual": -19.5
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 670.0,
+      "trend": 926.1,
+      "seasonal": -245.7,
+      "residual": -10.3
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 779.0,
+      "trend": 922.9,
+      "seasonal": -148.3,
+      "residual": 4.4
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 1112.0,
+      "trend": 922.1,
+      "seasonal": 183.0,
+      "residual": 6.9
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 1517.0,
+      "trend": 923.2,
+      "seasonal": 577.7,
+      "residual": 16.1
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 1061.0,
+      "trend": 924.6,
+      "seasonal": 157.9,
+      "residual": -21.5
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 691.0,
+      "trend": 924.9,
+      "seasonal": -233.2,
+      "residual": -0.7
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 611.0,
+      "trend": 924.2,
+      "seasonal": -294.4,
+      "residual": -18.8
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 733.0,
+      "trend": 923.3,
+      "seasonal": -237.4,
+      "residual": 47.1
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 789.0,
+      "trend": 922.9,
+      "seasonal": -147.0,
+      "residual": 13.1
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 1076.0,
+      "trend": 921.4,
+      "seasonal": 173.3,
+      "residual": -18.7
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 1501.0,
+      "trend": 919.0,
+      "seasonal": 586.6,
+      "residual": -4.6
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 1074.0,
+      "trend": 916.3,
+      "seasonal": 150.6,
+      "residual": 7.1
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 681.0,
+      "trend": 913.6,
+      "seasonal": -241.0,
+      "residual": 8.5
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 643.0,
+      "trend": 910.7,
+      "seasonal": -288.4,
+      "residual": 20.6
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 665.0,
+      "trend": 907.8,
+      "seasonal": -227.2,
+      "residual": -15.6
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 749.0,
+      "trend": 904.8,
+      "seasonal": -146.1,
+      "residual": -9.6
+    }
+  ],
+  "WMT-HME-04": [
+    {
+      "date": "2012-09-03",
+      "observed": 674.0,
+      "trend": 934.0,
+      "seasonal": -272.3,
+      "residual": 12.3
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 597.0,
+      "trend": 939.0,
+      "seasonal": -305.3,
+      "residual": -36.7
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 727.0,
+      "trend": 947.7,
+      "seasonal": -214.8,
+      "residual": -5.9
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 860.0,
+      "trend": 960.1,
+      "seasonal": -118.4,
+      "residual": 18.3
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 1524.0,
+      "trend": 980.9,
+      "seasonal": 102.1,
+      "residual": 441.0
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 2008.0,
+      "trend": 958.6,
+      "seasonal": 601.6,
+      "residual": 447.8
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 1645.0,
+      "trend": 929.6,
+      "seasonal": 187.2,
+      "residual": 528.2
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 996.0,
+      "trend": 923.3,
+      "seasonal": -258.0,
+      "residual": 330.7
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 893.0,
+      "trend": 919.2,
+      "seasonal": -303.6,
+      "residual": 277.4
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 1127.0,
+      "trend": 900.0,
+      "seasonal": -208.9,
+      "residual": 435.9
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 1150.0,
+      "trend": 870.4,
+      "seasonal": -123.8,
+      "residual": 403.4
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 1011.0,
+      "trend": 874.5,
+      "seasonal": 123.3,
+      "residual": 13.2
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 1457.0,
+      "trend": 883.8,
+      "seasonal": 581.6,
+      "residual": -8.4
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 1062.0,
+      "trend": 893.5,
+      "seasonal": 180.8,
+      "residual": -12.3
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 656.0,
+      "trend": 901.0,
+      "seasonal": -244.0,
+      "residual": -0.9
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 620.0,
+      "trend": 906.3,
+      "seasonal": -298.9,
+      "residual": 12.5
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 732.0,
+      "trend": 910.1,
+      "seasonal": -210.1,
+      "residual": 32.0
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 772.0,
+      "trend": 912.2,
+      "seasonal": -147.8,
+      "residual": 7.7
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 1062.0,
+      "trend": 912.4,
+      "seasonal": 132.5,
+      "residual": 17.2
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 1442.0,
+      "trend": 910.0,
+      "seasonal": 584.6,
+      "residual": -52.6
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 1143.0,
+      "trend": 905.0,
+      "seasonal": 181.6,
+      "residual": 56.4
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 666.0,
+      "trend": 898.9,
+      "seasonal": -236.8,
+      "residual": 3.9
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 604.0,
+      "trend": 893.3,
+      "seasonal": -287.7,
+      "residual": -1.5
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 663.0,
+      "trend": 889.0,
+      "seasonal": -221.7,
+      "residual": -4.3
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 702.0,
+      "trend": 886.0,
+      "seasonal": -171.0,
+      "residual": -13.0
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 977.0,
+      "trend": 883.6,
+      "seasonal": 133.4,
+      "residual": -40.0
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 1508.0,
+      "trend": 882.6,
+      "seasonal": 617.7,
+      "residual": 7.7
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 1051.0,
+      "trend": 884.5,
+      "seasonal": 172.6,
+      "residual": -6.1
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 659.0,
+      "trend": 889.5,
+      "seasonal": -231.7,
+      "residual": 1.3
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 612.0,
+      "trend": 896.2,
+      "seasonal": -289.7,
+      "residual": 5.4
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 597.0,
+      "trend": 903.6,
+      "seasonal": -236.9,
+      "residual": -69.7
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 727.0,
+      "trend": 911.1,
+      "seasonal": -185.9,
+      "residual": 1.8
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 1065.0,
+      "trend": 918.6,
+      "seasonal": 139.6,
+      "residual": 6.8
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 1641.0,
+      "trend": 925.8,
+      "seasonal": 648.7,
+      "residual": 66.5
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 1068.0,
+      "trend": 932.7,
+      "seasonal": 162.2,
+      "residual": -27.0
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 834.0,
+      "trend": 939.6,
+      "seasonal": -230.7,
+      "residual": 125.2
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 660.0,
+      "trend": 945.9,
+      "seasonal": -292.4,
+      "residual": 6.5
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 727.0,
+      "trend": 950.8,
+      "seasonal": -247.6,
+      "residual": 23.8
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 738.0,
+      "trend": 954.4,
+      "seasonal": -185.7,
+      "residual": -30.8
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 1114.0,
+      "trend": 957.0,
+      "seasonal": 151.0,
+      "residual": 6.1
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 1611.0,
+      "trend": 958.7,
+      "seasonal": 646.1,
+      "residual": 6.1
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 1134.0,
+      "trend": 959.7,
+      "seasonal": 151.9,
+      "residual": 22.3
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 736.0,
+      "trend": 960.7,
+      "seasonal": -235.0,
+      "residual": 10.3
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 645.0,
+      "trend": 961.2,
+      "seasonal": -279.1,
+      "residual": -37.1
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 706.0,
+      "trend": 958.7,
+      "seasonal": -249.9,
+      "residual": -2.8
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 792.0,
+      "trend": 953.1,
+      "seasonal": -185.5,
+      "residual": 24.4
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 1121.0,
+      "trend": 947.0,
+      "seasonal": 159.6,
+      "residual": 14.4
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 1391.0,
+      "trend": 941.7,
+      "seasonal": 642.4,
+      "residual": -193.1
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 1238.0,
+      "trend": 937.0,
+      "seasonal": 141.7,
+      "residual": 159.3
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 688.0,
+      "trend": 932.0,
+      "seasonal": -239.9,
+      "residual": -4.0
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 642.0,
+      "trend": 925.6,
+      "seasonal": -264.2,
+      "residual": -19.4
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 664.0,
+      "trend": 918.9,
+      "seasonal": -253.0,
+      "residual": -1.9
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 738.0,
+      "trend": 915.3,
+      "seasonal": -185.4,
+      "residual": 8.0
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 1070.0,
+      "trend": 915.9,
+      "seasonal": 167.8,
+      "residual": -13.8
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 1543.0,
+      "trend": 916.3,
+      "seasonal": 636.1,
+      "residual": -9.3
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 1044.0,
+      "trend": 916.5,
+      "seasonal": 132.3,
+      "residual": -4.7
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 670.0,
+      "trend": 916.7,
+      "seasonal": -245.3,
+      "residual": -1.4
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 701.0,
+      "trend": 917.1,
+      "seasonal": -247.1,
+      "residual": 31.0
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 661.0,
+      "trend": 917.6,
+      "seasonal": -256.4,
+      "residual": -0.2
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 722.0,
+      "trend": 918.2,
+      "seasonal": -184.8,
+      "residual": -11.4
+    }
+  ],
+  "WMT-SNK-03": [
+    {
+      "date": "2012-09-03",
+      "observed": 2474.0,
+      "trend": 3373.0,
+      "seasonal": -783.5,
+      "residual": -115.6
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 2155.0,
+      "trend": 3397.8,
+      "seasonal": -1105.1,
+      "residual": -137.7
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 2681.0,
+      "trend": 3430.7,
+      "seasonal": -849.6,
+      "residual": 99.9
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 2917.0,
+      "trend": 3492.5,
+      "seasonal": -583.3,
+      "residual": 7.9
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 5533.0,
+      "trend": 3582.2,
+      "seasonal": 427.5,
+      "residual": 1523.3
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 7258.0,
+      "trend": 3502.4,
+      "seasonal": 2021.8,
+      "residual": 1733.8
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 5354.0,
+      "trend": 3391.3,
+      "seasonal": 890.6,
+      "residual": 1072.1
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 3613.0,
+      "trend": 3366.1,
+      "seasonal": -742.4,
+      "residual": 989.3
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 3192.0,
+      "trend": 3342.6,
+      "seasonal": -1116.7,
+      "residual": 966.1
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 3791.0,
+      "trend": 3292.7,
+      "seasonal": -828.2,
+      "residual": 1326.6
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 3574.0,
+      "trend": 3234.0,
+      "seasonal": -657.4,
+      "residual": 997.4
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 3701.0,
+      "trend": 3243.2,
+      "seasonal": 428.2,
+      "residual": 29.7
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 5111.0,
+      "trend": 3237.7,
+      "seasonal": 1941.2,
+      "residual": -67.9
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 3755.0,
+      "trend": 3220.2,
+      "seasonal": 956.5,
+      "residual": -421.7
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 2569.0,
+      "trend": 3203.6,
+      "seasonal": -732.4,
+      "residual": 97.8
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 2115.0,
+      "trend": 3197.7,
+      "seasonal": -1134.3,
+      "residual": 51.6
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 2198.0,
+      "trend": 3200.0,
+      "seasonal": -803.1,
+      "residual": -198.9
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 2416.0,
+      "trend": 3204.6,
+      "seasonal": -758.4,
+      "residual": -30.2
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 3478.0,
+      "trend": 3212.1,
+      "seasonal": 428.2,
+      "residual": -162.3
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 5540.0,
+      "trend": 3222.6,
+      "seasonal": 2114.9,
+      "residual": 202.5
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 4225.0,
+      "trend": 3237.6,
+      "seasonal": 973.0,
+      "residual": 14.4
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 2489.0,
+      "trend": 3257.5,
+      "seasonal": -810.3,
+      "residual": 41.8
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 2042.0,
+      "trend": 3276.9,
+      "seasonal": -1144.2,
+      "residual": -90.7
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 2564.0,
+      "trend": 3288.5,
+      "seasonal": -807.1,
+      "residual": 82.6
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 2440.0,
+      "trend": 3300.3,
+      "seasonal": -846.7,
+      "residual": -13.6
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 3828.0,
+      "trend": 3316.8,
+      "seasonal": 456.0,
+      "residual": 55.2
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 5508.0,
+      "trend": 3335.7,
+      "seasonal": 2266.5,
+      "residual": -94.2
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 3569.0,
+      "trend": 3359.6,
+      "seasonal": 967.2,
+      "residual": -757.7
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 2337.0,
+      "trend": 3390.3,
+      "seasonal": -886.1,
+      "residual": -167.2
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 2340.0,
+      "trend": 3422.4,
+      "seasonal": -1184.0,
+      "residual": 101.5
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 2758.0,
+      "trend": 3453.9,
+      "seasonal": -743.3,
+      "residual": 47.4
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 2396.0,
+      "trend": 3475.2,
+      "seasonal": -792.8,
+      "residual": -286.4
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 4270.0,
+      "trend": 3486.0,
+      "seasonal": 461.7,
+      "residual": 322.3
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 5966.0,
+      "trend": 3490.8,
+      "seasonal": 2148.9,
+      "residual": 326.3
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 4462.0,
+      "trend": 3490.0,
+      "seasonal": 969.4,
+      "residual": 2.6
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 3247.0,
+      "trend": 3480.2,
+      "seasonal": -893.7,
+      "residual": 660.5
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 2165.0,
+      "trend": 3456.6,
+      "seasonal": -1167.0,
+      "residual": -124.6
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 2745.0,
+      "trend": 3419.6,
+      "seasonal": -741.1,
+      "residual": 66.6
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 2813.0,
+      "trend": 3377.2,
+      "seasonal": -736.7,
+      "residual": 172.5
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 3652.0,
+      "trend": 3340.4,
+      "seasonal": 449.6,
+      "residual": -138.1
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 6283.0,
+      "trend": 3309.9,
+      "seasonal": 2025.0,
+      "residual": 948.1
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 4237.0,
+      "trend": 3279.7,
+      "seasonal": 1063.4,
+      "residual": -106.0
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 2433.0,
+      "trend": 3245.5,
+      "seasonal": -899.8,
+      "residual": 87.3
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 2096.0,
+      "trend": 3210.8,
+      "seasonal": -1112.3,
+      "residual": -2.5
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 2344.0,
+      "trend": 3186.0,
+      "seasonal": -798.7,
+      "residual": -43.3
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 2528.0,
+      "trend": 3172.0,
+      "seasonal": -690.8,
+      "residual": 46.8
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 3603.0,
+      "trend": 3164.7,
+      "seasonal": 422.5,
+      "residual": 15.8
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 4843.0,
+      "trend": 3160.7,
+      "seasonal": 1913.5,
+      "residual": -231.2
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 3552.0,
+      "trend": 3159.0,
+      "seasonal": 1171.8,
+      "residual": -778.8
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 2296.0,
+      "trend": 3163.4,
+      "seasonal": -906.3,
+      "residual": 38.9
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 2053.0,
+      "trend": 3172.4,
+      "seasonal": -1045.2,
+      "residual": -74.2
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 2369.0,
+      "trend": 3184.7,
+      "seasonal": -864.7,
+      "residual": 48.9
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 2528.0,
+      "trend": 3202.1,
+      "seasonal": -654.6,
+      "residual": -19.5
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 3615.0,
+      "trend": 3212.8,
+      "seasonal": 392.9,
+      "residual": 9.3
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 5107.0,
+      "trend": 3220.7,
+      "seasonal": 1793.0,
+      "residual": 93.3
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 4559.0,
+      "trend": 3228.0,
+      "seasonal": 1292.5,
+      "residual": 38.5
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 2247.0,
+      "trend": 3234.6,
+      "seasonal": -918.0,
+      "residual": -69.6
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 2339.0,
+      "trend": 3240.5,
+      "seasonal": -970.2,
+      "residual": 68.7
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 2278.0,
+      "trend": 3245.7,
+      "seasonal": -931.9,
+      "residual": -35.8
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 2586.0,
+      "trend": 3250.1,
+      "seasonal": -629.7,
+      "residual": -34.4
+    }
+  ],
+  "WMT-TOY-08": [
+    {
+      "date": "2012-09-03",
+      "observed": 227.0,
+      "trend": 331.5,
+      "seasonal": -73.9,
+      "residual": -30.5
+    },
+    {
+      "date": "2012-09-04",
+      "observed": 246.0,
+      "trend": 331.6,
+      "seasonal": -105.8,
+      "residual": 20.2
+    },
+    {
+      "date": "2012-09-05",
+      "observed": 248.0,
+      "trend": 335.5,
+      "seasonal": -76.7,
+      "residual": -10.8
+    },
+    {
+      "date": "2012-09-06",
+      "observed": 289.0,
+      "trend": 342.2,
+      "seasonal": -45.6,
+      "residual": -7.6
+    },
+    {
+      "date": "2012-09-07",
+      "observed": 514.0,
+      "trend": 350.0,
+      "seasonal": 29.1,
+      "residual": 134.9
+    },
+    {
+      "date": "2012-09-08",
+      "observed": 819.0,
+      "trend": 356.8,
+      "seasonal": 180.3,
+      "residual": 281.9
+    },
+    {
+      "date": "2012-09-09",
+      "observed": 534.0,
+      "trend": 359.4,
+      "seasonal": 93.5,
+      "residual": 81.1
+    },
+    {
+      "date": "2012-09-10",
+      "observed": 300.0,
+      "trend": 360.9,
+      "seasonal": -75.4,
+      "residual": 14.5
+    },
+    {
+      "date": "2012-09-11",
+      "observed": 379.0,
+      "trend": 365.2,
+      "seasonal": -108.9,
+      "residual": 122.6
+    },
+    {
+      "date": "2012-09-12",
+      "observed": 325.0,
+      "trend": 369.7,
+      "seasonal": -73.2,
+      "residual": 28.5
+    },
+    {
+      "date": "2012-09-13",
+      "observed": 419.0,
+      "trend": 365.8,
+      "seasonal": -40.2,
+      "residual": 93.4
+    },
+    {
+      "date": "2012-09-14",
+      "observed": 368.0,
+      "trend": 358.4,
+      "seasonal": 21.7,
+      "residual": -12.1
+    },
+    {
+      "date": "2012-09-15",
+      "observed": 544.0,
+      "trend": 350.8,
+      "seasonal": 181.1,
+      "residual": 12.1
+    },
+    {
+      "date": "2012-09-16",
+      "observed": 439.0,
+      "trend": 343.3,
+      "seasonal": 94.0,
+      "residual": 1.7
+    },
+    {
+      "date": "2012-09-17",
+      "observed": 252.0,
+      "trend": 336.2,
+      "seasonal": -73.8,
+      "residual": -10.4
+    },
+    {
+      "date": "2012-09-18",
+      "observed": 199.0,
+      "trend": 330.6,
+      "seasonal": -111.6,
+      "residual": -20.0
+    },
+    {
+      "date": "2012-09-19",
+      "observed": 249.0,
+      "trend": 326.6,
+      "seasonal": -70.4,
+      "residual": -7.2
+    },
+    {
+      "date": "2012-09-20",
+      "observed": 294.0,
+      "trend": 323.9,
+      "seasonal": -38.8,
+      "residual": 8.9
+    },
+    {
+      "date": "2012-09-21",
+      "observed": 333.0,
+      "trend": 322.5,
+      "seasonal": 15.9,
+      "residual": -5.3
+    },
+    {
+      "date": "2012-09-22",
+      "observed": 490.0,
+      "trend": 322.3,
+      "seasonal": 186.4,
+      "residual": -18.7
+    },
+    {
+      "date": "2012-09-23",
+      "observed": 419.0,
+      "trend": 322.8,
+      "seasonal": 94.7,
+      "residual": 1.5
+    },
+    {
+      "date": "2012-09-24",
+      "observed": 256.0,
+      "trend": 323.2,
+      "seasonal": -73.1,
+      "residual": 5.9
+    },
+    {
+      "date": "2012-09-25",
+      "observed": 214.0,
+      "trend": 322.5,
+      "seasonal": -114.7,
+      "residual": 6.2
+    },
+    {
+      "date": "2012-09-26",
+      "observed": 252.0,
+      "trend": 320.8,
+      "seasonal": -74.2,
+      "residual": 5.4
+    },
+    {
+      "date": "2012-09-27",
+      "observed": 284.0,
+      "trend": 318.8,
+      "seasonal": -45.7,
+      "residual": 10.9
+    },
+    {
+      "date": "2012-09-28",
+      "observed": 342.0,
+      "trend": 316.4,
+      "seasonal": 24.9,
+      "residual": 0.8
+    },
+    {
+      "date": "2012-09-29",
+      "observed": 561.0,
+      "trend": 313.3,
+      "seasonal": 189.8,
+      "residual": 57.8
+    },
+    {
+      "date": "2012-09-30",
+      "observed": 392.0,
+      "trend": 310.4,
+      "seasonal": 95.7,
+      "residual": -14.1
+    },
+    {
+      "date": "2012-10-01",
+      "observed": 227.0,
+      "trend": 308.4,
+      "seasonal": -73.0,
+      "residual": -8.3
+    },
+    {
+      "date": "2012-10-02",
+      "observed": 203.0,
+      "trend": 307.9,
+      "seasonal": -110.7,
+      "residual": 5.8
+    },
+    {
+      "date": "2012-10-03",
+      "observed": 219.0,
+      "trend": 309.5,
+      "seasonal": -78.6,
+      "residual": -11.9
+    },
+    {
+      "date": "2012-10-04",
+      "observed": 232.0,
+      "trend": 313.3,
+      "seasonal": -59.6,
+      "residual": -21.8
+    },
+    {
+      "date": "2012-10-05",
+      "observed": 346.0,
+      "trend": 318.0,
+      "seasonal": 38.6,
+      "residual": -10.6
+    },
+    {
+      "date": "2012-10-06",
+      "observed": 529.0,
+      "trend": 321.9,
+      "seasonal": 193.5,
+      "residual": 13.6
+    },
+    {
+      "date": "2012-10-07",
+      "observed": 436.0,
+      "trend": 325.1,
+      "seasonal": 92.3,
+      "residual": 18.6
+    },
+    {
+      "date": "2012-10-08",
+      "observed": 266.0,
+      "trend": 328.0,
+      "seasonal": -77.1,
+      "residual": 15.1
+    },
+    {
+      "date": "2012-10-09",
+      "observed": 221.0,
+      "trend": 330.5,
+      "seasonal": -109.1,
+      "residual": -0.3
+    },
+    {
+      "date": "2012-10-10",
+      "observed": 262.0,
+      "trend": 331.7,
+      "seasonal": -82.1,
+      "residual": 12.5
+    },
+    {
+      "date": "2012-10-11",
+      "observed": 250.0,
+      "trend": 330.9,
+      "seasonal": -67.2,
+      "residual": -13.6
+    },
+    {
+      "date": "2012-10-12",
+      "observed": 389.0,
+      "trend": 328.5,
+      "seasonal": 62.4,
+      "residual": -1.8
+    },
+    {
+      "date": "2012-10-13",
+      "observed": 518.0,
+      "trend": 325.8,
+      "seasonal": 192.6,
+      "residual": -0.5
+    },
+    {
+      "date": "2012-10-14",
+      "observed": 418.0,
+      "trend": 323.7,
+      "seasonal": 80.9,
+      "residual": 13.4
+    },
+    {
+      "date": "2012-10-15",
+      "observed": 240.0,
+      "trend": 322.1,
+      "seasonal": -87.4,
+      "residual": 5.2
+    },
+    {
+      "date": "2012-10-16",
+      "observed": 197.0,
+      "trend": 320.8,
+      "seasonal": -105.7,
+      "residual": -18.1
+    },
+    {
+      "date": "2012-10-17",
+      "observed": 221.0,
+      "trend": 319.4,
+      "seasonal": -83.1,
+      "residual": -15.3
+    },
+    {
+      "date": "2012-10-18",
+      "observed": 271.0,
+      "trend": 318.3,
+      "seasonal": -65.8,
+      "residual": 18.5
+    },
+    {
+      "date": "2012-10-19",
+      "observed": 348.0,
+      "trend": 317.9,
+      "seasonal": 85.9,
+      "residual": -55.7
+    },
+    {
+      "date": "2012-10-20",
+      "observed": 505.0,
+      "trend": 317.8,
+      "seasonal": 187.8,
+      "residual": -0.6
+    },
+    {
+      "date": "2012-10-21",
+      "observed": 379.0,
+      "trend": 318.4,
+      "seasonal": 69.0,
+      "residual": -8.4
+    },
+    {
+      "date": "2012-10-22",
+      "observed": 213.0,
+      "trend": 319.3,
+      "seasonal": -97.8,
+      "residual": -8.4
+    },
+    {
+      "date": "2012-10-23",
+      "observed": 230.0,
+      "trend": 319.9,
+      "seasonal": -103.3,
+      "residual": 13.3
+    },
+    {
+      "date": "2012-10-24",
+      "observed": 246.0,
+      "trend": 320.9,
+      "seasonal": -85.0,
+      "residual": 10.1
+    },
+    {
+      "date": "2012-10-25",
+      "observed": 236.0,
+      "trend": 322.6,
+      "seasonal": -61.4,
+      "residual": -25.2
+    },
+    {
+      "date": "2012-10-26",
+      "observed": 438.0,
+      "trend": 324.6,
+      "seasonal": 110.1,
+      "residual": 3.3
+    },
+    {
+      "date": "2012-10-27",
+      "observed": 507.0,
+      "trend": 326.8,
+      "seasonal": 181.8,
+      "residual": -1.6
+    },
+    {
+      "date": "2012-10-28",
+      "observed": 382.0,
+      "trend": 329.0,
+      "seasonal": 55.7,
+      "residual": -2.7
+    },
+    {
+      "date": "2012-10-29",
+      "observed": 223.0,
+      "trend": 331.3,
+      "seasonal": -109.1,
+      "residual": 0.8
+    },
+    {
+      "date": "2012-10-30",
+      "observed": 231.0,
+      "trend": 333.7,
+      "seasonal": -99.9,
+      "residual": -2.8
+    },
+    {
+      "date": "2012-10-31",
+      "observed": 246.0,
+      "trend": 336.0,
+      "seasonal": -86.5,
+      "residual": -3.5
+    },
+    {
+      "date": "2012-11-01",
+      "observed": 290.0,
+      "trend": 338.5,
+      "seasonal": -56.7,
+      "residual": 8.2
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+x-python: &python
+  restart: unless-stopped
+  volumes:
+    - retail_data:/data
+
+x-database: &database
+  DATABASE_URL: postgresql://db:5432/${POSTGRES_DB:-retail}
+  PGUSER: ${POSTGRES_USER:-retail}
+  PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the production env file}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-retail}
+      POSTGRES_USER: ${POSTGRES_USER:-retail}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the production env file}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  forecasting:
+    <<: *python
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+      args: { SERVICE: forecasting-service }
+    environment:
+      <<: *database
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  pricing:
+    <<: *python
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+      args: { SERVICE: pricing-service }
+    environment:
+      <<: *database
+      FORECAST_SERVICE_URL: http://forecasting:8001
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    depends_on:
+      forecasting: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  backend:
+    <<: *python
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+      args: { SERVICE: backend-gateway }
+    environment:
+      <<: *database
+      RETAILX_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the production env file}
+      FORECAST_SERVICE_URL: http://forecasting:8001
+      PRICING_SERVICE_URL: http://pricing:8002
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      pricing: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    restart: unless-stopped
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: /api
+        NEXT_PUBLIC_RETAILX_DEMO: "false"
+        RETAILX_GATEWAY_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:${RETAILX_PORT:-3000}:3000"
+    depends_on:
+      backend: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+volumes:
+  postgres_data:
+  retail_data:

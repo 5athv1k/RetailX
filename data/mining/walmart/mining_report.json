@@ -1,0 +1,31 @@
+{
+  "dataset_id": "walmart",
+  "rows": 100100,
+  "skus": 10,
+  "stores": 10,
+  "stl_decomposed_skus": 10,
+  "silhouette_score": 0.316,
+  "silhouette_scores_k2_to_k5": {
+    "2": 0.3834,
+    "3": 0.316,
+    "4": 0.3288,
+    "5": 0.3011
+  },
+  "chosen_k_rationale": "k=3 chosen (silhouette=0.3160). k=4 silhouette=0.3288 but collapses into a singleton cluster (1 SKU). k=2 silhouette=0.3834 merges diverse staples with elastic goods. k=3 maintains commercially robust clusters: High-Volume Staples, Premium & Discretionary, Promotional & Price-Elastic.",
+  "clusters_count": 3,
+  "anomalies_detected": 1492,
+  "association_rules_found": 15,
+  "association_rules_note": "Rules computed with lift > 1.05",
+  "association_shuffle_control": {
+    "permutations": 20,
+    "seed": 42,
+    "method": "Each SKU's elevated-demand days are independently permuted across all store-days, preserving basket count and every SKU's marginal frequency while destroying cross-SKU co-occurrence. The identical lift > 1.05 / confidence >= 15% filter is applied to every shuffled run.",
+    "observed_max_lift": 1.9,
+    "observed_rule_count": 15,
+    "null_max_lift_mean": 1.0,
+    "null_max_lift_worst": 1.0,
+    "null_rule_count_mean": 0.0,
+    "null_passes_observed": false,
+    "interpretation": "The control rules out marginal-frequency artefacts only. It cannot separate true basket affinity from a shared calendar driver (weekend / holiday / promo), which is why these are reported as co-demand signals from reconstructed baskets rather than observed receipts."
+  }
+}

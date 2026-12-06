@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+WORKDIR /app
+ARG SERVICE
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 retailx && useradd --uid 10001 --gid 10001 retailx \
+    && install -d -o retailx -g retailx /data
+COPY ${SERVICE}/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+RUN if [ "$SERVICE" = backend-gateway ]; then pip install --no-cache-dir "openpyxl>=3.1,<4" "xlrd>=2.0,<3"; fi
+COPY ${SERVICE}/app ./app
+COPY shared ./shared
+COPY etl ./etl
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DATA_DIR=/data MODELS_DIR=/data/models
+USER retailx

@@ -1,0 +1,367 @@
+{
+  "clusters": {
+    "1": {
+      "beta": -0.4761,
+      "std_error": 0.0441,
+      "n_obs": 30030,
+      "p_value": 0.0,
+      "no_controls_beta": -2.788,
+      "no_controls_std_error": 0.0445,
+      "price_variance_promo_driven_pct": 1.4
+    },
+    "2": {
+      "beta": -1.0441,
+      "std_error": 0.1308,
+      "n_obs": 20020,
+      "p_value": 0.0,
+      "no_controls_beta": -3.256,
+      "no_controls_std_error": 0.1033,
+      "price_variance_promo_driven_pct": 0.8
+    },
+    "3": {
+      "beta": -1.6282,
+      "std_error": 0.0636,
+      "n_obs": 50050,
+      "p_value": 0.0,
+      "no_controls_beta": -3.9962,
+      "no_controls_std_error": 0.0478,
+      "price_variance_promo_driven_pct": 0.5
+    }
+  },
+  "skus": {
+    "WMT-APP-06": {
+      "beta": -1.5803,
+      "beta_raw": -1.5756,
+      "beta_shrunk": -1.5803,
+      "shrinkage_lambda": 0.9106,
+      "std_error": 0.1073,
+      "cluster": 3,
+      "no_controls_beta": -3.9321,
+      "no_controls_std_error": 0.0572,
+      "p_value": 0.0
+    },
+    "WMT-AUT-09": {
+      "beta": -0.74,
+      "beta_raw": -0.7092,
+      "beta_shrunk": -0.74,
+      "shrinkage_lambda": 0.908,
+      "std_error": 0.1541,
+      "cluster": 2,
+      "no_controls_beta": -2.9715,
+      "no_controls_std_error": 0.1421,
+      "p_value": 4e-06
+    },
+    "WMT-BAK-10": {
+      "beta": -1.8823,
+      "beta_raw": -1.9019,
+      "beta_shrunk": -1.8823,
+      "shrinkage_lambda": 0.9283,
+      "std_error": 0.0952,
+      "cluster": 3,
+      "no_controls_beta": -4.3563,
+      "no_controls_std_error": 0.0668,
+      "p_value": 0.0
+    },
+    "WMT-BEV-02": {
+      "beta": -1.06,
+      "beta_raw": -1.0273,
+      "beta_shrunk": -1.06,
+      "shrinkage_lambda": 0.9455,
+      "std_error": 0.0822,
+      "cluster": 3,
+      "no_controls_beta": -3.5023,
+      "no_controls_std_error": 0.0288,
+      "p_value": 0.0
+    },
+    "WMT-ELC-05": {
+      "beta": -1.4024,
+      "beta_raw": -1.4186,
+      "beta_shrunk": -1.4024,
+      "shrinkage_lambda": 0.9568,
+      "std_error": 0.1029,
+      "cluster": 2,
+      "no_controls_beta": -3.5357,
+      "no_controls_std_error": 0.0812,
+      "p_value": 0.0
+    },
+    "WMT-GRO-01": {
+      "beta": -0.4761,
+      "beta_raw": -0.42,
+      "beta_shrunk": -0.4761,
+      "shrinkage_lambda": 0.0,
+      "std_error": 0.0982,
+      "cluster": 1,
+      "no_controls_beta": -2.6264,
+      "no_controls_std_error": 0.0797,
+      "p_value": 1.9e-05
+    },
+    "WMT-HLT-07": {
+      "beta": -0.4761,
+      "beta_raw": -0.5076,
+      "beta_shrunk": -0.4761,
+      "shrinkage_lambda": 0.0,
+      "std_error": 0.0666,
+      "cluster": 1,
+      "no_controls_beta": -2.772,
+      "no_controls_std_error": 0.0506,
+      "p_value": 0.0
+    },
+    "WMT-HME-04": {
+      "beta": -0.4761,
+      "beta_raw": -0.5055,
+      "beta_shrunk": -0.4761,
+      "shrinkage_lambda": 0.0,
+      "std_error": 0.065,
+      "cluster": 1,
+      "no_controls_beta": -2.9715,
+      "no_controls_std_error": 0.0565,
+      "p_value": 0.0
+    },
+    "WMT-SNK-03": {
+      "beta": -1.825,
+      "beta_raw": -1.8365,
+      "beta_shrunk": -1.825,
+      "shrinkage_lambda": 0.9449,
+      "std_error": 0.0827,
+      "cluster": 3,
+      "no_controls_beta": -4.19,
+      "no_controls_std_error": 0.0704,
+      "p_value": 0.0
+    },
+    "WMT-TOY-08": {
+      "beta": -1.768,
+      "beta_raw": -1.7817,
+      "beta_shrunk": -1.768,
+      "shrinkage_lambda": 0.9111,
+      "std_error": 0.107,
+      "cluster": 3,
+      "no_controls_beta": -4.002,
+      "no_controls_std_error": 0.0521,
+      "p_value": 0.0
+    }
+  },
+  "oracle": {
+    "WMT-APP-06": {
+      "sku": "WMT-APP-06",
+      "true_beta": -1.62,
+      "estimated_beta_raw": -1.5756,
+      "std_error": 0.1073,
+      "beta_shrunk": -1.5803,
+      "z_score": 0.37,
+      "z_score_shrunk_vs_true": 0.37,
+      "shrinkage_weight": 0.9106,
+      "cluster": 3
+    },
+    "WMT-AUT-09": {
+      "sku": "WMT-AUT-09",
+      "true_beta": -0.88,
+      "estimated_beta_raw": -0.7092,
+      "std_error": 0.1541,
+      "beta_shrunk": -0.74,
+      "z_score": 0.909,
+      "z_score_shrunk_vs_true": 0.909,
+      "shrinkage_weight": 0.908,
+      "cluster": 2
+    },
+    "WMT-BAK-10": {
+      "sku": "WMT-BAK-10",
+      "true_beta": -1.95,
+      "estimated_beta_raw": -1.9019,
+      "std_error": 0.0952,
+      "beta_shrunk": -1.8823,
+      "z_score": 0.711,
+      "z_score_shrunk_vs_true": 0.711,
+      "shrinkage_weight": 0.9283,
+      "cluster": 3
+    },
+    "WMT-BEV-02": {
+      "sku": "WMT-BEV-02",
+      "true_beta": -1.15,
+      "estimated_beta_raw": -1.0273,
+      "std_error": 0.0822,
+      "beta_shrunk": -1.06,
+      "z_score": 1.095,
+      "z_score_shrunk_vs_true": 1.095,
+      "shrinkage_weight": 0.9455,
+      "cluster": 3
+    },
+    "WMT-ELC-05": {
+      "sku": "WMT-ELC-05",
+      "true_beta": -1.38,
+      "estimated_beta_raw": -1.4186,
+      "std_error": 0.1029,
+      "beta_shrunk": -1.4024,
+      "z_score": -0.218,
+      "z_score_shrunk_vs_true": -0.218,
+      "shrinkage_weight": 0.9568,
+      "cluster": 2
+    },
+    "WMT-GRO-01": {
+      "sku": "WMT-GRO-01",
+      "true_beta": -0.42,
+      "estimated_beta_raw": -0.42,
+      "std_error": 0.0982,
+      "beta_shrunk": -0.4761,
+      "z_score": -0.571,
+      "z_score_shrunk_vs_true": -0.571,
+      "shrinkage_weight": 0.0,
+      "cluster": 1
+    },
+    "WMT-HLT-07": {
+      "sku": "WMT-HLT-07",
+      "true_beta": -0.48,
+      "estimated_beta_raw": -0.5076,
+      "std_error": 0.0666,
+      "beta_shrunk": -0.4761,
+      "z_score": 0.059,
+      "z_score_shrunk_vs_true": 0.059,
+      "shrinkage_weight": 0.0,
+      "cluster": 1
+    },
+    "WMT-HME-04": {
+      "sku": "WMT-HME-04",
+      "true_beta": -0.55,
+      "estimated_beta_raw": -0.5055,
+      "std_error": 0.065,
+      "beta_shrunk": -0.4761,
+      "z_score": 1.137,
+      "z_score_shrunk_vs_true": 1.137,
+      "shrinkage_weight": 0.0,
+      "cluster": 1
+    },
+    "WMT-SNK-03": {
+      "sku": "WMT-SNK-03",
+      "true_beta": -1.82,
+      "estimated_beta_raw": -1.8365,
+      "std_error": 0.0827,
+      "beta_shrunk": -1.825,
+      "z_score": -0.06,
+      "z_score_shrunk_vs_true": -0.06,
+      "shrinkage_weight": 0.9449,
+      "cluster": 3
+    },
+    "WMT-TOY-08": {
+      "sku": "WMT-TOY-08",
+      "true_beta": -1.75,
+      "estimated_beta_raw": -1.7817,
+      "std_error": 0.107,
+      "beta_shrunk": -1.768,
+      "z_score": -0.168,
+      "z_score_shrunk_vs_true": -0.168,
+      "shrinkage_weight": 0.9111,
+      "cluster": 3
+    }
+  },
+  "oracle_table": [
+    {
+      "sku": "WMT-APP-06",
+      "true_beta": -1.62,
+      "estimated_beta_raw": -1.5756,
+      "std_error": 0.1073,
+      "beta_shrunk": -1.5803,
+      "z_score": 0.37,
+      "z_score_shrunk_vs_true": 0.37,
+      "shrinkage_weight": 0.9106,
+      "cluster": 3
+    },
+    {
+      "sku": "WMT-AUT-09",
+      "true_beta": -0.88,
+      "estimated_beta_raw": -0.7092,
+      "std_error": 0.1541,
+      "beta_shrunk": -0.74,
+      "z_score": 0.909,
+      "z_score_shrunk_vs_true": 0.909,
+      "shrinkage_weight": 0.908,
+      "cluster": 2
+    },
+    {
+      "sku": "WMT-BAK-10",
+      "true_beta": -1.95,
+      "estimated_beta_raw": -1.9019,
+      "std_error": 0.0952,
+      "beta_shrunk": -1.8823,
+      "z_score": 0.711,
+      "z_score_shrunk_vs_true": 0.711,
+      "shrinkage_weight": 0.9283,
+      "cluster": 3
+    },
+    {
+      "sku": "WMT-BEV-02",
+      "true_beta": -1.15,
+      "estimated_beta_raw": -1.0273,
+      "std_error": 0.0822,
+      "beta_shrunk": -1.06,
+      "z_score": 1.095,
+      "z_score_shrunk_vs_true": 1.095,
+      "shrinkage_weight": 0.9455,
+      "cluster": 3
+    },
+    {
+      "sku": "WMT-ELC-05",
+      "true_beta": -1.38,
+      "estimated_beta_raw": -1.4186,
+      "std_error": 0.1029,
+      "beta_shrunk": -1.4024,
+      "z_score": -0.218,
+      "z_score_shrunk_vs_true": -0.218,
+      "shrinkage_weight": 0.9568,
+      "cluster": 2
+    },
+    {
+      "sku": "WMT-GRO-01",
+      "true_beta": -0.42,
+      "estimated_beta_raw": -0.42,
+      "std_error": 0.0982,
+      "beta_shrunk": -0.4761,
+      "z_score": -0.571,
+      "z_score_shrunk_vs_true": -0.571,
+      "shrinkage_weight": 0.0,
+      "cluster": 1
+    },
+    {
+      "sku": "WMT-HLT-07",
+      "true_beta": -0.48,
+      "estimated_beta_raw": -0.5076,
+      "std_error": 0.0666,
+      "beta_shrunk": -0.4761,
+      "z_score": 0.059,
+      "z_score_shrunk_vs_true": 0.059,
+      "shrinkage_weight": 0.0,
+      "cluster": 1
+    },
+    {
+      "sku": "WMT-HME-04",
+      "true_beta": -0.55,
+      "estimated_beta_raw": -0.5055,
+      "std_error": 0.065,
+      "beta_shrunk": -0.4761,
+      "z_score": 1.137,
+      "z_score_shrunk_vs_true": 1.137,
+      "shrinkage_weight": 0.0,
+      "cluster": 1
+    },
+    {
+      "sku": "WMT-SNK-03",
+      "true_beta": -1.82,
+      "estimated_beta_raw": -1.8365,
+      "std_error": 0.0827,
+      "beta_shrunk": -1.825,
+      "z_score": -0.06,
+      "z_score_shrunk_vs_true": -0.06,
+      "shrinkage_weight": 0.9449,
+      "cluster": 3
+    },
+    {
+      "sku": "WMT-TOY-08",
+      "true_beta": -1.75,
+      "estimated_beta_raw": -1.7817,
+      "std_error": 0.107,
+      "beta_shrunk": -1.768,
+      "z_score": -0.168,
+      "z_score_shrunk_vs_true": -0.168,
+      "shrinkage_weight": 0.9111,
+      "cluster": 3
+    }
+  ]
+}

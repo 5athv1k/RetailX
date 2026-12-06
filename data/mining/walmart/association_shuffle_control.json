@@ -1,0 +1,12 @@
+{
+  "permutations": 20,
+  "seed": 42,
+  "method": "Each SKU's elevated-demand days are independently permuted across all store-days, preserving basket count and every SKU's marginal frequency while destroying cross-SKU co-occurrence. The identical lift > 1.05 / confidence >= 15% filter is applied to every shuffled run.",
+  "observed_max_lift": 1.9,
+  "observed_rule_count": 15,
+  "null_max_lift_mean": 1.0,
+  "null_max_lift_worst": 1.0,
+  "null_rule_count_mean": 0.0,
+  "null_passes_observed": false,
+  "interpretation": "The control rules out marginal-frequency artefacts only. It cannot separate true basket affinity from a shared calendar driver (weekend / holiday / promo), which is why these are reported as co-demand signals from reconstructed baskets rather than observed receipts."
+}

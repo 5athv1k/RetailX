@@ -1,0 +1,397 @@
+{
+  "dataset": "Synthetic Walmart-style benchmark",
+  "evaluation_date": "2026-12-06T07:49:35.089511",
+  "methodology": "Rolling-origin 5-fold expanding window backtest with RECURSIVE multi-step forecasting (lags built from prior predictions, not holdout actuals). Blend: 100% XGBoost + 0% 7-day seasonal lag baseline, weights fitted on a pre-fold validation window. Conformal P10/P90 calibrated on prior fold out-of-fold residuals.",
+  "model_class_backtest": "XGBRegressor",
+  "model_class_service": "XGBRegressor",
+  "model_config_backtest": {
+    "model_class": "XGBRegressor",
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "objective": "reg:squarederror",
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "fallback_model_class": "GradientBoostingRegressor",
+    "fallback_params": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "random_state": 42
+    },
+    "blend_weights": {
+      "xgboost": 1.0,
+      "seasonal_baseline": 0.0
+    },
+    "blend_selection_note": "Weights chosen by sweeping 0.00-1.00 in 0.05 steps on pooled WAPE over a pre-fold validation window; never fitted on the reported holdout."
+  },
+  "model_config_service": {
+    "model_class": "XGBRegressor",
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "objective": "reg:squarederror",
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "fallback_model_class": "GradientBoostingRegressor",
+    "fallback_params": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "random_state": 42
+    },
+    "blend_weights": {
+      "xgboost": 1.0,
+      "seasonal_baseline": 0.0
+    },
+    "blend_selection_note": "Weights chosen by sweeping 0.00-1.00 in 0.05 steps on pooled WAPE over a pre-fold validation window; never fitted on the reported holdout."
+  },
+  "blend_weights": {
+    "xgboost": 1.0,
+    "seasonal_baseline": 0.0
+  },
+  "blend_tuning": {
+    "validation_window_days": 840,
+    "objective": "pooled WAPE on the pre-fold validation window (never a test window)",
+    "weights_sweep": {
+      "0.00": 18.644,
+      "0.05": 17.967,
+      "0.10": 17.298,
+      "0.15": 16.639,
+      "0.20": 15.999,
+      "0.25": 15.365,
+      "0.30": 14.74,
+      "0.35": 14.124,
+      "0.40": 13.512,
+      "0.45": 12.945,
+      "0.50": 12.394,
+      "0.55": 11.857,
+      "0.60": 11.35,
+      "0.65": 10.859,
+      "0.70": 10.412,
+      "0.75": 10.005,
+      "0.80": 9.621,
+      "0.85": 9.3,
+      "0.90": 9.057,
+      "0.95": 8.878,
+      "1.00": 8.844
+    },
+    "chosen_xgboost_weight": 1.0,
+    "chosen_baseline_weight": 0.0,
+    "xgboost_alone_wape": 8.844,
+    "chosen_weight_wape": 8.844,
+    "note": "Weights are fitted on a validation fold, not the holdout. If XGBoost alone won the sweep the model is shipped as XGBoost alone."
+  },
+  "blend_tuning_note": "Blend weights are fitted on a 28-day validation window that ends before the first evaluation holdout, never on the holdout itself. The sweep includes w=1.00 (XGBoost alone), so if the baseline added nothing the blend ships as pure XGBoost.",
+  "evaluation_protocol": {
+    "headline_overall_wape": "overall_wape pools EVERY holdout day across all 5 folds (5 x 30 = 150 days, lead times h=1..30) using the shipped model. It is not a single-horizon number.",
+    "horizon_table": "horizon_wape evaluates only the day sitting at lead time h inside each fold's 30-day window, then pools those points across folds. A row and the headline are therefore different aggregations of the same folds, not two runs.",
+    "headline_model": "The headline uses the same tuned blend as the horizon table's 'blend' column, so the two are directly comparable once read as pooled-vs-per-lead-time.",
+    "holdout_exogenous_features": "LOOK-AHEAD DISCLOSURE: within each holdout window the features price, competitor_price, promo, holiday and temp are the REALISED ACTUAL values, not forecasts. Holiday is calendar-known and safe; price/competitor price are treated as pre-committed list prices; promo and temp are NOT knowable 30 days ahead, so they flatter long-horizon accuracy. This is the main reason XGBoost stays flat near 9-10% out to h=30."
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_range": [
+        "2010-02-05",
+        "2012-06-04"
+      ],
+      "holdout_range": [
+        "2012-06-05",
+        "2012-07-04"
+      ],
+      "train_days": 851,
+      "holdout_days": 30,
+      "wape": 8.94,
+      "mape": 10.54,
+      "coverage_p10_p90": 84.9,
+      "cluster_wape": {
+        "1": 8.9,
+        "2": 9.5,
+        "3": 8.9
+      },
+      "horizon_wape": {
+        "h1": {
+          "baseline": 19.22,
+          "xgboost": 8.72,
+          "blend": 8.72
+        },
+        "h7": {
+          "baseline": 71.29,
+          "xgboost": 6.04,
+          "blend": 6.04
+        },
+        "h14": {
+          "baseline": 63.8,
+          "xgboost": 10.77,
+          "blend": 10.77
+        },
+        "h30": {
+          "baseline": 11.58,
+          "xgboost": 6.59,
+          "blend": 6.59
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train_range": [
+        "2010-02-05",
+        "2012-07-04"
+      ],
+      "holdout_range": [
+        "2012-07-05",
+        "2012-08-03"
+      ],
+      "train_days": 881,
+      "holdout_days": 30,
+      "wape": 9.88,
+      "mape": 10.83,
+      "coverage_p10_p90": 81.9,
+      "cluster_wape": {
+        "1": 9.6,
+        "2": 10.9,
+        "3": 10.1
+      },
+      "horizon_wape": {
+        "h1": {
+          "baseline": 13.3,
+          "xgboost": 5.82,
+          "blend": 5.82
+        },
+        "h7": {
+          "baseline": 16.44,
+          "xgboost": 10.03,
+          "blend": 10.03
+        },
+        "h14": {
+          "baseline": 19.58,
+          "xgboost": 9.06,
+          "blend": 9.06
+        },
+        "h30": {
+          "baseline": 38.43,
+          "xgboost": 9.89,
+          "blend": 9.89
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train_range": [
+        "2010-02-05",
+        "2012-08-03"
+      ],
+      "holdout_range": [
+        "2012-08-04",
+        "2012-09-02"
+      ],
+      "train_days": 911,
+      "holdout_days": 30,
+      "wape": 9.26,
+      "mape": 10.06,
+      "coverage_p10_p90": 82.9,
+      "cluster_wape": {
+        "1": 9.1,
+        "2": 9.9,
+        "3": 9.4
+      },
+      "horizon_wape": {
+        "h1": {
+          "baseline": 22.53,
+          "xgboost": 9.42,
+          "blend": 9.42
+        },
+        "h7": {
+          "baseline": 28.64,
+          "xgboost": 3.76,
+          "blend": 3.76
+        },
+        "h14": {
+          "baseline": 32.02,
+          "xgboost": 8.88,
+          "blend": 8.88
+        },
+        "h30": {
+          "baseline": 43.55,
+          "xgboost": 7.76,
+          "blend": 7.76
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train_range": [
+        "2010-02-05",
+        "2012-09-02"
+      ],
+      "holdout_range": [
+        "2012-09-03",
+        "2012-10-02"
+      ],
+      "train_days": 941,
+      "holdout_days": 30,
+      "wape": 10.96,
+      "mape": 11.92,
+      "coverage_p10_p90": 75.1,
+      "cluster_wape": {
+        "1": 10.4,
+        "2": 11.2,
+        "3": 11.5
+      },
+      "horizon_wape": {
+        "h1": {
+          "baseline": 18.01,
+          "xgboost": 13.76,
+          "blend": 13.76
+        },
+        "h7": {
+          "baseline": 28.67,
+          "xgboost": 14.01,
+          "blend": 14.01
+        },
+        "h14": {
+          "baseline": 22.73,
+          "xgboost": 11.25,
+          "blend": 11.25
+        },
+        "h30": {
+          "baseline": 30.67,
+          "xgboost": 12.79,
+          "blend": 12.79
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "train_range": [
+        "2010-02-05",
+        "2012-10-02"
+      ],
+      "holdout_range": [
+        "2012-10-03",
+        "2012-11-01"
+      ],
+      "train_days": 971,
+      "holdout_days": 30,
+      "wape": 9.01,
+      "mape": 10.45,
+      "coverage_p10_p90": 86.0,
+      "cluster_wape": {
+        "1": 8.7,
+        "2": 11.4,
+        "3": 9.2
+      },
+      "horizon_wape": {
+        "h1": {
+          "baseline": 18.3,
+          "xgboost": 7.38,
+          "blend": 7.38
+        },
+        "h7": {
+          "baseline": 13.87,
+          "xgboost": 6.73,
+          "blend": 6.73
+        },
+        "h14": {
+          "baseline": 12.29,
+          "xgboost": 8.17,
+          "blend": 8.17
+        },
+        "h30": {
+          "baseline": 45.31,
+          "xgboost": 10.88,
+          "blend": 10.88
+        }
+      }
+    }
+  ],
+  "mape_trend": [
+    8.94,
+    9.88,
+    9.26,
+    10.96,
+    9.01
+  ],
+  "overall_wape": 9.6,
+  "overall_mape": 10.8,
+  "prediction_interval_coverage_p10_p90": "82.2% (Target: 75-85%)",
+  "overall_coverage_pct": 82.2,
+  "conformal_calibration_note": "Fold 1 uses pre-fold window errors for calibration. Folds 2-5 use all accumulated prior-fold holdout residuals. Quantile at 8.5th and 91.5th percentile of accumulated errors.",
+  "horizon_wape": {
+    "h1": {
+      "baseline": 19.08,
+      "xgboost": 9.14,
+      "blend": 9.14
+    },
+    "h1_wape": 9.14,
+    "h7": {
+      "baseline": 31.19,
+      "xgboost": 8.92,
+      "blend": 8.92
+    },
+    "h7_wape": 8.92,
+    "h14": {
+      "baseline": 29.87,
+      "xgboost": 9.77,
+      "blend": 9.77
+    },
+    "h14_wape": 9.77,
+    "h30": {
+      "baseline": 35.63,
+      "xgboost": 9.34,
+      "blend": 9.34
+    },
+    "h30_wape": 9.34
+  },
+  "simulated_revenue_lift_pct": "+1.7%",
+  "simulated_margin_lift_pct": "+0.4%",
+  "simulated_lift_methodology": "model-based counterfactual (uses estimated elasticity; q1 = q0*(p1/p0)^beta)",
+  "cluster_metrics": {
+    "Cluster 1": {
+      "WAPE_%": 9.3,
+      "WAPE_raw_%": 9.3338,
+      "MAPE_%": 9.8,
+      "Bias_%": -1.9,
+      "Elasticity": -0.4761,
+      "Elasticity_StdErr": 0.0441,
+      "Sample_SKU": "WMT-GRO-01",
+      "Sample_SKU_beta": -0.4761,
+      "Sample_SKU_std_error": 0.0982,
+      "n_obs": 30030
+    },
+    "Cluster 2": {
+      "WAPE_%": 10.6,
+      "WAPE_raw_%": 10.5759,
+      "MAPE_%": 12.4,
+      "Bias_%": -1.3,
+      "Elasticity": -1.0441,
+      "Elasticity_StdErr": 0.1308,
+      "Sample_SKU": "WMT-AUT-09",
+      "Sample_SKU_beta": -0.74,
+      "Sample_SKU_std_error": 0.1541,
+      "n_obs": 20020
+    },
+    "Cluster 3": {
+      "WAPE_%": 9.8,
+      "WAPE_raw_%": 9.8413,
+      "MAPE_%": 10.7,
+      "Bias_%": -2.6,
+      "Elasticity": -1.6282,
+      "Elasticity_StdErr": 0.0636,
+      "Sample_SKU": "WMT-APP-06",
+      "Sample_SKU_beta": -1.5803,
+      "Sample_SKU_std_error": 0.1073,
+      "n_obs": 50050
+    }
+  },
+  "backtest_runtime_s": 10.49
+}

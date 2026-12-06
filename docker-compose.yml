@@ -1,0 +1,201 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-retail}
+      POSTGRES_USER: ${POSTGRES_USER:-retail}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-retail}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-retail} -d ${POSTGRES_DB:-retail}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  forecasting:
+    build: ./forecasting-service
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-retail}:${POSTGRES_PASSWORD:-retail}@db:5432/${POSTGRES_DB:-retail}
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+      - ./forecasting-service/app:/app/app
+      - ./shared:/app/shared:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).read()\""]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  pricing:
+    build: ./pricing-service
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-retail}:${POSTGRES_PASSWORD:-retail}@db:5432/${POSTGRES_DB:-retail}
+      FORECAST_SERVICE_URL: http://forecasting:8001
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+      - ./pricing-service/app:/app/app
+    depends_on:
+      db:
+        condition: service_healthy
+      forecasting:
+        condition: service_healthy
+    ports:
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3).read()\""]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  # Test-profile clones of forecasting/pricing reading the SAME isolated
+  # database (retail_test) and DATA_DIR as backend-test. Without them the
+  # scratch backend forwards to the production services, which see whatever
+  # dataset is live in prod — so forecast/price tests fail whenever an
+  # uploaded company file (not the Walmart benchmark) is active. With these
+  # the suite is deterministic regardless of prod state.
+  forecasting-test:
+    profiles: ["test"]
+    image: retail-demand-pricing-app-forecasting
+    build: ./forecasting-service
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-retail}:${POSTGRES_PASSWORD:-retail}@db:5432/retail_test
+      DATA_DIR: /data_test
+    volumes:
+      - ./data_test:/data_test
+      - ./forecasting-service/app:/app/app
+      - ./shared:/app/shared:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3).read()\""]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+      start_period: 5s
+
+  pricing-test:
+    profiles: ["test"]
+    image: retail-demand-pricing-app-pricing
+    build: ./pricing-service
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-retail}:${POSTGRES_PASSWORD:-retail}@db:5432/retail_test
+      FORECAST_SERVICE_URL: http://forecasting-test:8001
+      DATA_DIR: /data_test
+    volumes:
+      - ./data_test:/data_test
+      - ./pricing-service/app:/app/app
+    depends_on:
+      db:
+        condition: service_healthy
+      forecasting-test:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3).read()\""]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+      start_period: 5s
+
+  backend:
+    image: retail-demand-pricing-app-backend
+    build: ./backend-gateway
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-retail}:${POSTGRES_PASSWORD:-retail}@db:5432/${POSTGRES_DB:-retail}
+      FORECAST_SERVICE_URL: http://forecasting:8001
+      PRICING_SERVICE_URL: http://pricing:8002
+      JWT_SECRET: ${JWT_SECRET:-retailiq-demo-jwt-secret-change-this-value-2026-32chars-plus}
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+      - ./backend-gateway/app:/app/app
+      - ./shared:/app/shared:ro
+      - ./etl:/app/etl:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      forecasting:
+        condition: service_healthy
+      pricing:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()\""]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  # Scratch backend used ONLY by pytest (tests/conftest.py starts it on demand).
+  # It runs the same image against a separate database (retail_test) and a
+  # separate DATA_DIR, so the suite cannot mutate the demo dataset, the demo
+  # queue or the demo mining artifacts. The profile keeps it out of
+  # `docker compose up`; explicitly naming the service still starts it.
+  backend-test:
+    profiles: ["test"]
+    image: retail-demand-pricing-app-backend
+    build: ./backend-gateway
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-retail}:${POSTGRES_PASSWORD:-retail}@db:5432/retail_test
+      FORECAST_SERVICE_URL: http://forecasting-test:8001
+      PRICING_SERVICE_URL: http://pricing-test:8002
+      JWT_SECRET: ${JWT_SECRET:-retailiq-demo-jwt-secret-change-this-value-2026-32chars-plus}
+      DATA_DIR: /data_test
+    volumes:
+      - ./data_test:/data_test
+      - ./backend-gateway/app:/app/app
+      - ./shared:/app/shared:ro
+      - ./etl:/app/etl:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      forecasting:
+        condition: service_healthy
+      pricing:
+        condition: service_healthy
+      forecasting-test:
+        condition: service_healthy
+      pricing-test:
+        condition: service_healthy
+    ports:
+      - "8010:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()\""]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  postgres_data:

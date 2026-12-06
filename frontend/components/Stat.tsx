@@ -1,0 +1,1 @@
+export default function Stat({label,value,sub}:{label:string;value:string;sub?:string}){return <div className="card p-5"><div className="text-sm text-[var(--text-secondary)]">{label}</div><div className="mt-2 text-2xl font-bold">{value}</div>{sub&&<div className="mt-1 text-xs text-[var(--text-secondary)]">{sub}</div>}</div>}
