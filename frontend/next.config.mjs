@@ -3,6 +3,9 @@ const nextConfig = {
   reactStrictMode: true,
   ...(process.env.RETAILX_STANDALONE === "true" ? { output: "standalone" } : {}),
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: '/login', destination: '/', permanent: false }];
+  },
   ...(process.env.RETAILX_GATEWAY_URL ? { experimental: { proxyTimeout: 300_000 } } : {}),
   async headers() {
     return [{

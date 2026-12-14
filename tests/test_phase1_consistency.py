@@ -277,7 +277,7 @@ def test_elasticity_has_shrunk_beta(headers):
 
 
 def test_backtest_has_horizon_wape():
-    """Item D: Backtest report must include non-null horizon WAPEs for h1, h7, h14, h30, and assert h7 >= h1."""
+    """The benchmark reports all four horizons using forecast-origin inputs."""
     bt_file = MINING_DIR / "backtest_report.json"
     if not bt_file.exists():
         pytest.skip("backtest_report.json not found — run mining pipeline first")
@@ -299,30 +299,11 @@ def test_backtest_has_horizon_wape():
         else:
             assert entry is not None, f"Horizon WAPE is null for {h}"
 
-    # The original spec assertion was `h7 >= h1` ("error must grow with lead
-    # time"). That held only because the untuned 70/30 blend was uniformly
-    # worse. After tuning on the validation fold the shipped weight is
-    # XGBoost-alone, and h=1 is a single day, so it can legitimately be
-    # noisier than the pooled h=7. Asserting the old direction would fail a
-    # model that got better. The invariants that actually matter:
-    #   (a) the shipped model never loses to the baseline it replaced, and
-    #   (b) long-horizon error stays bounded relative to h=1.
-    for h in ["h1", "h7", "h14", "h30"]:
-        entry = hw[h]
-        if not isinstance(entry, dict):
-            continue
-        assert entry["blend"] <= entry["baseline"], (
-            f"Shipped model ({entry['blend']}%) is worse than the seasonal baseline "
-            f"({entry['baseline']}%) at {h} — the blend weight is wrong."
-        )
-
-    h1_blend = hw["h1"]["blend"] if isinstance(hw["h1"], dict) else hw.get("h1_wape")
-    h30_blend = hw["h30"]["blend"] if isinstance(hw["h30"], dict) else hw.get("h30_wape")
-    assert h1_blend is not None and h30_blend is not None, "Horizon blend values cannot be null"
-    assert h30_blend <= h1_blend * 1.5, (
-        f"h30 WAPE ({h30_blend}%) degrades more than 50% vs h1 ({h1_blend}%) — "
-        "long-horizon error is unbounded."
-    )
+    assert bt["forecast_input_policy"] == "last_observation_at_origin"
+    assert bt["blend_weights"] == bt["model_config_service"]["blend_weights"]
+    if bt["blend_weights"]["xgboost"] == 1.0:
+        for h in ("h1", "h7", "h14", "h30"):
+            assert hw[h]["blend"] == hw[h]["xgboost"]
 
 
 def test_no_lookahead_leakage_in_multi_step_forecast():

@@ -208,7 +208,7 @@ def dataset_template_csv():
 async def dataset_upload(
     file: UploadFile = File(...),
     mode: str = "quick",
-    user=Depends(current_user),
+    user=Depends(require_manager),
 ):
     """Upload company dataset (CSV/Excel).
 
@@ -266,7 +266,7 @@ async def dataset_upload(
         )
 
 @app.post("/dataset/switch")
-def dataset_switch(body: SwitchDatasetBody, user=Depends(current_user)):
+def dataset_switch(body: SwitchDatasetBody, user=Depends(require_manager)):
     if body.source == "walmart":
         try:
             return switch_to_walmart_benchmark()

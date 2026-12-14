@@ -24,17 +24,17 @@ docker compose --env-file .env.production -f docker-compose.production.yml -p re
   python -m app.create_user analyst@example.com --name "Retail Analyst" --role analyst
 ```
 
-Each command prompts for a password. A fresh database starts empty. Sign in as manager and upload approved company data using **Upload**, then use **Full training** to produce fitted artifacts for new SKU data. To initialize the synthetic benchmark instead, copy its inputs to the shared production volume first. Run the following with regular local files available on the Docker host.
+Each command prompts for a password. A fresh database starts empty. Managers can upload or switch the shared dataset. Analysts can forecast, compare prices, and submit recommendations. Sign in as manager and use **Full Training** for a new company dataset. Quick Predict reuses a saved model and leaves model evaluation empty for the new upload. To initialize the synthetic benchmark instead, copy its normalized input to the shared production volume first. Switching rebuilds the mining artifacts from that input. Run the following with regular local files available on the Docker host.
 
 ```sh
-tar -C data -cf - walmart_sales.csv walmart_normalized_sales.csv mining/walmart |
+tar -C data -cf - walmart_normalized_sales.csv |
   docker compose --env-file .env.production -f docker-compose.production.yml -p retailx-prod \
     exec -T backend tar -xf - -C /data
 ```
 
-Then select the synthetic benchmark in the dataset menu. If M5 should be selectable, load `data/m5/m5_foods3_daily.csv` and any compatible artifacts under `data/mining/m5` into the same paths under `/data`. Dataset switches change the active dataset for the workspace.
+Then select the synthetic benchmark in the dataset menu. If M5 should be selectable, load `data/m5/m5_foods3_daily.csv` into the same path under `/data`. Dataset switches change the active dataset for the workspace.
 
-Compose creates separate persistent volumes for PostgreSQL and `/data`. Keep backups of both. For a migration of existing RetailX data, restore PostgreSQL and the matching `/data` files together before opening access. Existing seeded demo identities cannot sign in under production configuration.
+Compose creates separate persistent volumes for PostgreSQL and `/data`. Keep backups of both. Each upload or switch publishes a new artifact directory alongside the database change. Keep the artifact revision referenced by each database backup. For a migration of existing RetailX data, restore PostgreSQL and the matching `/data` files together before opening access. Existing seeded demo identities cannot sign in under production configuration.
 
 ## Smoke test before opening access
 
@@ -45,3 +45,11 @@ For an API check through the frontend proxy, the test runner needs Python with `
 ```sh
 python tests/production_smoke.py http://localhost:3000
 ```
+
+## Before using recommendations for live pricing
+
+Run Full Training on representative company data and review forecast error and interval coverage at the horizons you use. The scorecard for a current run carries forward the latest available price, competitor price, promotion, holiday flag, and temperature at each forecast origin. Older scorecards used holdout observations. Re-run those evaluations before relying on the results.
+
+The scorecard evaluates per-series model fits and calibrates intervals on earlier forecast errors. Live forecasts can serve a pooled saved model and use its own interval calculation. Evaluate the served forecasts directly during staging.
+
+If the scorecard has insufficient history, collect additional data or run an evaluation designed for a shorter available horizon. Check validation across the stores and products in the proposed rollout. Simulated lift estimates a counterfactual using fitted price elasticity. Verify business impact with a controlled pilot and keep manager approval in place for price changes.

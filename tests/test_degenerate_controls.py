@@ -129,3 +129,37 @@ def test_clean_design_fits_and_passes_finite_check():
     )
     assert m is not None
     assert ln_p_fit_is_finite(m)
+
+
+def test_holdout_features_and_missing_dates_cannot_change_origin_forecast():
+    from app.mining.run_mining import _forecast_at_origin
+
+    history = pd.DataFrame([
+        ("2025-01-01", 20, 10, 0, 0, 25, 11),
+        ("2025-01-03", 999, 999, 1, 1, 99, 999),
+    ], columns=["sale_date", "units_sold", "price", "promo", "holiday", "temp", "competitor_price"])
+    history["sale_date"] = pd.to_datetime(history["sale_date"])
+
+    class LagModel:
+        def predict(self, rows):
+            assert rows[["price", "promo", "holiday", "temp", "competitor_price"]].iloc[0].tolist() == [10, 0, 0, 25, 11]
+            return rows["lag1"].to_numpy() + 1
+
+    result = _forecast_at_origin(
+        history, LagModel(), pd.Timestamp("2025-01-02"), pd.DatetimeIndex(["2025-01-03"])
+    )
+    assert result.iloc[0].to_dict() == {"xgb": 22.0, "baseline": 20.0}
+
+
+
+def test_identical_product_profiles_form_one_cluster():
+    from app.mining.run_mining import run_kmeans_clustering
+
+    rows = pd.DataFrame([
+        {"sku": sku, "sale_date": day, "units_sold": 20, "price": 10}
+        for sku in ("A", "B", "C") for day in ("2025-01-01", "2025-01-02")
+    ])
+    table, score, count, _ = run_kmeans_clustering(rows, update_db=False)
+    assert count == 1
+    assert score == 0
+    assert table["cluster"].tolist() == [1, 1, 1]

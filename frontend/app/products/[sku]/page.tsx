@@ -1,6 +1,5 @@
 'use client';
 
-import RequireAuth from '../../../components/RequireAuth';
 import { api } from '../../../lib/api';
 import { fmt } from '../../../lib/currency';
 import { buildProductDecisionSummary, formatDemandUnits, ProductDecisionSummary } from '../../../lib/businessDecisions';
@@ -39,11 +38,7 @@ import {
 } from 'lucide-react';
 
 export default function ProductPage() {
-  return (
-    <RequireAuth>
-      <ProductPricingLab />
-    </RequireAuth>
-  );
+  return <ProductPricingLab />;
 }
 
 function ProductPricingLab() {

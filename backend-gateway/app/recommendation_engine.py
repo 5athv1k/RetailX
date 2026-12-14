@@ -52,9 +52,11 @@ MARGIN_OBJECTIVE_MAX_ABS_BETA = 1.0
 
 def get_active_mining_dir() -> Path:
     """Resolved lazily so dataset_manager can import this module at load time."""
-    from .dataset_manager import get_active_dataset
-    active = get_active_dataset().get("active_dataset", "walmart")
+    from .dataset_manager import _active_dataset_settings
+    active, meta = _active_dataset_settings()
     ds_dir = DATA_DIR / "mining" / active
+    if revision := meta.get("mining_revision"):
+        return ds_dir / revision
     return ds_dir if ds_dir.exists() else DATA_DIR / "mining"
 
 

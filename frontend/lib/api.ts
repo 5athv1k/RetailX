@@ -21,7 +21,6 @@ async function request(path: string, options: RequestInit = {}): Promise<{ data:
   if (r.status === 401 && typeof window !== 'undefined') {
     localStorage.removeItem('retailiq_token');
     localStorage.removeItem('retailiq_user');
-    window.location.href = '/login';
   }
   if (!r.ok) {
     const errorText = await r.text();

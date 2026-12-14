@@ -1,7 +1,7 @@
 {
   "dataset": "Synthetic Walmart-style benchmark",
-  "evaluation_date": "2026-12-06T07:49:35.089511",
-  "methodology": "Rolling-origin 5-fold expanding window backtest with RECURSIVE multi-step forecasting (lags built from prior predictions, not holdout actuals). Blend: 100% XGBoost + 0% 7-day seasonal lag baseline, weights fitted on a pre-fold validation window. Conformal P10/P90 calibrated on prior fold out-of-fold residuals.",
+  "evaluation_date": "2026-12-13T20:52:09.218905",
+  "methodology": "Rolling-origin 5-fold expanding window backtest with RECURSIVE multi-step forecasting (lags built from prior predictions, not holdout actuals). Blend: 100% XGBoost + 0% 7-day seasonal lag baseline, Weights from the serving configuration. Conformal P10/P90 calibrated on prior fold out-of-fold residuals.",
   "model_class_backtest": "XGBRegressor",
   "model_class_service": "XGBRegressor",
   "model_config_backtest": {
@@ -27,7 +27,7 @@
       "xgboost": 1.0,
       "seasonal_baseline": 0.0
     },
-    "blend_selection_note": "Weights chosen by sweeping 0.00-1.00 in 0.05 steps on pooled WAPE over a pre-fold validation window; never fitted on the reported holdout."
+    "blend_selection_note": "The serving weights are fixed. The pre-fold sweep reports candidate weights separately."
   },
   "model_config_service": {
     "model_class": "XGBRegressor",
@@ -52,7 +52,7 @@
       "xgboost": 1.0,
       "seasonal_baseline": 0.0
     },
-    "blend_selection_note": "Weights chosen by sweeping 0.00-1.00 in 0.05 steps on pooled WAPE over a pre-fold validation window; never fitted on the reported holdout."
+    "blend_selection_note": "The serving weights are fixed. The pre-fold sweep reports candidate weights separately."
   },
   "blend_weights": {
     "xgboost": 1.0,
@@ -62,41 +62,42 @@
     "validation_window_days": 840,
     "objective": "pooled WAPE on the pre-fold validation window (never a test window)",
     "weights_sweep": {
-      "0.00": 18.644,
-      "0.05": 17.967,
-      "0.10": 17.298,
-      "0.15": 16.639,
-      "0.20": 15.999,
-      "0.25": 15.365,
-      "0.30": 14.74,
-      "0.35": 14.124,
-      "0.40": 13.512,
-      "0.45": 12.945,
-      "0.50": 12.394,
-      "0.55": 11.857,
-      "0.60": 11.35,
-      "0.65": 10.859,
-      "0.70": 10.412,
-      "0.75": 10.005,
-      "0.80": 9.621,
-      "0.85": 9.3,
-      "0.90": 9.057,
-      "0.95": 8.878,
-      "1.00": 8.844
+      "0.00": 19.048,
+      "0.05": 18.621,
+      "0.10": 18.23,
+      "0.15": 17.865,
+      "0.20": 17.514,
+      "0.25": 17.197,
+      "0.30": 16.909,
+      "0.35": 16.64,
+      "0.40": 16.389,
+      "0.45": 16.153,
+      "0.50": 15.936,
+      "0.55": 15.754,
+      "0.60": 15.632,
+      "0.65": 15.565,
+      "0.70": 15.559,
+      "0.75": 15.627,
+      "0.80": 15.796,
+      "0.85": 16.044,
+      "0.90": 16.349,
+      "0.95": 16.714,
+      "1.00": 17.135
     },
-    "chosen_xgboost_weight": 1.0,
-    "chosen_baseline_weight": 0.0,
-    "xgboost_alone_wape": 8.844,
-    "chosen_weight_wape": 8.844,
-    "note": "Weights are fitted on a validation fold, not the holdout. If XGBoost alone won the sweep the model is shipped as XGBoost alone."
+    "chosen_xgboost_weight": 0.7,
+    "chosen_baseline_weight": 0.3,
+    "xgboost_alone_wape": 17.135,
+    "chosen_weight_wape": 15.559,
+    "note": "The sweep compares candidate weights. Holdout evaluation uses the configured serving weights."
   },
-  "blend_tuning_note": "Blend weights are fitted on a 28-day validation window that ends before the first evaluation holdout, never on the holdout itself. The sweep includes w=1.00 (XGBoost alone), so if the baseline added nothing the blend ships as pure XGBoost.",
+  "blend_tuning_note": "The 28-day pre-fold window compares candidate weights. The headline and horizon results use the configured serving weights.",
   "evaluation_protocol": {
     "headline_overall_wape": "overall_wape pools EVERY holdout day across all 5 folds (5 x 30 = 150 days, lead times h=1..30) using the shipped model. It is not a single-horizon number.",
     "horizon_table": "horizon_wape evaluates only the day sitting at lead time h inside each fold's 30-day window, then pools those points across folds. A row and the headline are therefore different aggregations of the same folds, not two runs.",
-    "headline_model": "The headline uses the same tuned blend as the horizon table's 'blend' column, so the two are directly comparable once read as pooled-vs-per-lead-time.",
-    "holdout_exogenous_features": "LOOK-AHEAD DISCLOSURE: within each holdout window the features price, competitor_price, promo, holiday and temp are the REALISED ACTUAL values, not forecasts. Holiday is calendar-known and safe; price/competitor price are treated as pre-committed list prices; promo and temp are NOT knowable 30 days ahead, so they flatter long-horizon accuracy. This is the main reason XGBoost stays flat near 9-10% out to h=30."
+    "headline_model": "The headline uses the same configured blend as the horizon table's 'blend' column, so the two are directly comparable once read as pooled-vs-per-lead-time.",
+    "holdout_exogenous_features": "At each forecast origin, price, competitor price, promotion, holiday flag and temperature carry forward the latest observation, matching the live forecast. Holdout sales are used to score the predictions."
   },
+  "forecast_input_policy": "last_observation_at_origin",
   "folds": [
     {
       "fold": 1,
@@ -110,34 +111,34 @@
       ],
       "train_days": 851,
       "holdout_days": 30,
-      "wape": 8.94,
-      "mape": 10.54,
-      "coverage_p10_p90": 84.9,
+      "wape": 19.22,
+      "mape": 21.41,
+      "coverage_p10_p90": 80.9,
       "cluster_wape": {
-        "1": 8.9,
-        "2": 9.5,
-        "3": 8.9
+        "1": 13.0,
+        "2": 18.5,
+        "3": 24.9
       },
       "horizon_wape": {
         "h1": {
           "baseline": 19.22,
-          "xgboost": 8.72,
-          "blend": 8.72
+          "xgboost": 19.31,
+          "blend": 19.31
         },
         "h7": {
-          "baseline": 71.29,
-          "xgboost": 6.04,
-          "blend": 6.04
+          "baseline": 20.54,
+          "xgboost": 19.91,
+          "blend": 19.91
         },
         "h14": {
-          "baseline": 63.8,
-          "xgboost": 10.77,
-          "blend": 10.77
+          "baseline": 16.45,
+          "xgboost": 19.17,
+          "blend": 19.17
         },
         "h30": {
-          "baseline": 11.58,
-          "xgboost": 6.59,
-          "blend": 6.59
+          "baseline": 9.74,
+          "xgboost": 15.64,
+          "blend": 15.64
         }
       }
     },
@@ -153,34 +154,34 @@
       ],
       "train_days": 881,
       "holdout_days": 30,
-      "wape": 9.88,
-      "mape": 10.83,
-      "coverage_p10_p90": 81.9,
+      "wape": 15.99,
+      "mape": 18.76,
+      "coverage_p10_p90": 85.6,
       "cluster_wape": {
-        "1": 9.6,
-        "2": 10.9,
-        "3": 10.1
+        "1": 14.7,
+        "2": 18.0,
+        "3": 17.1
       },
       "horizon_wape": {
         "h1": {
           "baseline": 13.3,
-          "xgboost": 5.82,
-          "blend": 5.82
+          "xgboost": 8.41,
+          "blend": 8.41
         },
         "h7": {
-          "baseline": 16.44,
-          "xgboost": 10.03,
-          "blend": 10.03
+          "baseline": 16.98,
+          "xgboost": 16.92,
+          "blend": 16.92
         },
         "h14": {
-          "baseline": 19.58,
-          "xgboost": 9.06,
-          "blend": 9.06
+          "baseline": 10.47,
+          "xgboost": 10.84,
+          "blend": 10.84
         },
         "h30": {
-          "baseline": 38.43,
-          "xgboost": 9.89,
-          "blend": 9.89
+          "baseline": 12.55,
+          "xgboost": 14.51,
+          "blend": 14.51
         }
       }
     },
@@ -196,34 +197,34 @@
       ],
       "train_days": 911,
       "holdout_days": 30,
-      "wape": 9.26,
-      "mape": 10.06,
-      "coverage_p10_p90": 82.9,
+      "wape": 22.42,
+      "mape": 19.9,
+      "coverage_p10_p90": 85.3,
       "cluster_wape": {
-        "1": 9.1,
-        "2": 9.9,
-        "3": 9.4
+        "1": 12.2,
+        "2": 17.1,
+        "3": 32.0
       },
       "horizon_wape": {
         "h1": {
           "baseline": 22.53,
-          "xgboost": 9.42,
-          "blend": 9.42
+          "xgboost": 21.87,
+          "blend": 21.87
         },
         "h7": {
-          "baseline": 28.64,
-          "xgboost": 3.76,
-          "blend": 3.76
+          "baseline": 14.08,
+          "xgboost": 15.29,
+          "blend": 15.29
         },
         "h14": {
-          "baseline": 32.02,
-          "xgboost": 8.88,
-          "blend": 8.88
+          "baseline": 14.12,
+          "xgboost": 22.54,
+          "blend": 22.54
         },
         "h30": {
-          "baseline": 43.55,
-          "xgboost": 7.76,
-          "blend": 7.76
+          "baseline": 13.89,
+          "xgboost": 12.63,
+          "blend": 12.63
         }
       }
     },
@@ -239,34 +240,34 @@
       ],
       "train_days": 941,
       "holdout_days": 30,
-      "wape": 10.96,
-      "mape": 11.92,
-      "coverage_p10_p90": 75.1,
+      "wape": 28.31,
+      "mape": 29.24,
+      "coverage_p10_p90": 74.2,
       "cluster_wape": {
-        "1": 10.4,
-        "2": 11.2,
-        "3": 11.5
+        "1": 21.5,
+        "2": 26.9,
+        "3": 34.7
       },
       "horizon_wape": {
         "h1": {
           "baseline": 18.01,
-          "xgboost": 13.76,
-          "blend": 13.76
+          "xgboost": 18.1,
+          "blend": 18.1
         },
         "h7": {
-          "baseline": 28.67,
-          "xgboost": 14.01,
-          "blend": 14.01
+          "baseline": 27.42,
+          "xgboost": 31.18,
+          "blend": 31.18
         },
         "h14": {
-          "baseline": 22.73,
-          "xgboost": 11.25,
-          "blend": 11.25
+          "baseline": 23.11,
+          "xgboost": 25.85,
+          "blend": 25.85
         },
         "h30": {
-          "baseline": 30.67,
-          "xgboost": 12.79,
-          "blend": 12.79
+          "baseline": 17.03,
+          "xgboost": 36.77,
+          "blend": 36.77
         }
       }
     },
@@ -282,85 +283,85 @@
       ],
       "train_days": 971,
       "holdout_days": 30,
-      "wape": 9.01,
-      "mape": 10.45,
-      "coverage_p10_p90": 86.0,
+      "wape": 19.22,
+      "mape": 19.09,
+      "coverage_p10_p90": 84.0,
       "cluster_wape": {
-        "1": 8.7,
-        "2": 11.4,
-        "3": 9.2
+        "1": 15.5,
+        "2": 16.4,
+        "3": 23.0
       },
       "horizon_wape": {
         "h1": {
           "baseline": 18.3,
-          "xgboost": 7.38,
-          "blend": 7.38
+          "xgboost": 12.04,
+          "blend": 12.04
         },
         "h7": {
-          "baseline": 13.87,
-          "xgboost": 6.73,
-          "blend": 6.73
+          "baseline": 23.48,
+          "xgboost": 19.72,
+          "blend": 19.72
         },
         "h14": {
-          "baseline": 12.29,
-          "xgboost": 8.17,
-          "blend": 8.17
+          "baseline": 18.84,
+          "xgboost": 19.39,
+          "blend": 19.39
         },
         "h30": {
-          "baseline": 45.31,
-          "xgboost": 10.88,
-          "blend": 10.88
+          "baseline": 15.07,
+          "xgboost": 19.65,
+          "blend": 19.65
         }
       }
     }
   ],
   "mape_trend": [
-    8.94,
-    9.88,
-    9.26,
-    10.96,
-    9.01
+    19.22,
+    15.99,
+    22.42,
+    28.31,
+    19.22
   ],
-  "overall_wape": 9.6,
-  "overall_mape": 10.8,
-  "prediction_interval_coverage_p10_p90": "82.2% (Target: 75-85%)",
-  "overall_coverage_pct": 82.2,
+  "overall_wape": 21.1,
+  "overall_mape": 21.7,
+  "prediction_interval_coverage_p10_p90": "82.0% (Target: 75-85%)",
+  "overall_coverage_pct": 82.0,
   "conformal_calibration_note": "Fold 1 uses pre-fold window errors for calibration. Folds 2-5 use all accumulated prior-fold holdout residuals. Quantile at 8.5th and 91.5th percentile of accumulated errors.",
   "horizon_wape": {
     "h1": {
       "baseline": 19.08,
-      "xgboost": 9.14,
-      "blend": 9.14
+      "xgboost": 17.14,
+      "blend": 17.14
     },
-    "h1_wape": 9.14,
+    "h1_wape": 17.14,
     "h7": {
-      "baseline": 31.19,
-      "xgboost": 8.92,
-      "blend": 8.92
+      "baseline": 21.28,
+      "xgboost": 22.17,
+      "blend": 22.17
     },
-    "h7_wape": 8.92,
+    "h7_wape": 22.17,
     "h14": {
-      "baseline": 29.87,
-      "xgboost": 9.77,
-      "blend": 9.77
+      "baseline": 17.07,
+      "xgboost": 20.57,
+      "blend": 20.57
     },
-    "h14_wape": 9.77,
+    "h14_wape": 20.57,
     "h30": {
-      "baseline": 35.63,
-      "xgboost": 9.34,
-      "blend": 9.34
+      "baseline": 13.49,
+      "xgboost": 18.04,
+      "blend": 18.04
     },
-    "h30_wape": 9.34
+    "h30_wape": 18.04
   },
   "simulated_revenue_lift_pct": "+1.7%",
   "simulated_margin_lift_pct": "+0.4%",
   "simulated_lift_methodology": "model-based counterfactual (uses estimated elasticity; q1 = q0*(p1/p0)^beta)",
   "cluster_metrics": {
     "Cluster 1": {
-      "WAPE_%": 9.3,
-      "WAPE_raw_%": 9.3338,
-      "MAPE_%": 9.8,
-      "Bias_%": -1.9,
+      "WAPE_%": 15.4,
+      "WAPE_raw_%": 15.4145,
+      "MAPE_%": 14.9,
+      "Bias_%": -11.1,
       "Elasticity": -0.4761,
       "Elasticity_StdErr": 0.0441,
       "Sample_SKU": "WMT-GRO-01",
@@ -369,10 +370,10 @@
       "n_obs": 30030
     },
     "Cluster 2": {
-      "WAPE_%": 10.6,
-      "WAPE_raw_%": 10.5759,
-      "MAPE_%": 12.4,
-      "Bias_%": -1.3,
+      "WAPE_%": 19.4,
+      "WAPE_raw_%": 19.3828,
+      "MAPE_%": 20.7,
+      "Bias_%": -5.1,
       "Elasticity": -1.0441,
       "Elasticity_StdErr": 0.1308,
       "Sample_SKU": "WMT-AUT-09",
@@ -381,10 +382,10 @@
       "n_obs": 20020
     },
     "Cluster 3": {
-      "WAPE_%": 9.8,
-      "WAPE_raw_%": 9.8413,
-      "MAPE_%": 10.7,
-      "Bias_%": -2.6,
+      "WAPE_%": 26.5,
+      "WAPE_raw_%": 26.5422,
+      "MAPE_%": 26.2,
+      "Bias_%": 1.7,
       "Elasticity": -1.6282,
       "Elasticity_StdErr": 0.0636,
       "Sample_SKU": "WMT-APP-06",
@@ -393,5 +394,5 @@
       "n_obs": 50050
     }
   },
-  "backtest_runtime_s": 10.49
+  "backtest_runtime_s": 27.72
 }

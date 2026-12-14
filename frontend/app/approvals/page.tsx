@@ -1,6 +1,5 @@
 'use client';
 
-import RequireAuth from '../../components/RequireAuth';
 import { api } from '../../lib/api';
 import { fmt } from '../../lib/currency';
 import { formatDemandUnits } from '../../lib/businessDecisions';
@@ -20,11 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function Approvals() {
-  return (
-    <RequireAuth>
-      <ApprovalQueue />
-    </RequireAuth>
-  );
+  return <ApprovalQueue />;
 }
 
 const STATUS_TABS = ['pending', 'approved', 'rejected', 'overridden', 'history', 'all'];

@@ -1,6 +1,5 @@
 'use client';
 
-import RequireAuth from '../components/RequireAuth';
 import Sparkline from '../components/Sparkline';
 import { api } from '../lib/api';
 import { fmt } from '../lib/currency';
@@ -36,11 +35,7 @@ import {
 } from 'lucide-react';
 
 export default function Home() {
-  return (
-    <RequireAuth>
-      <Dashboard />
-    </RequireAuth>
-  );
+  return <Dashboard />;
 }
 
 const CLUSTER_META: Record<number, { tag: string; accent: string; glow: string; desc: string; gradient: string }> = {
@@ -107,6 +102,7 @@ const PLAIN_REASONS: Record<string, string> = {
 
 function Dashboard() {
   const [kpi, setKpi] = useState<any>(null);
+  const [canManageDatasets, setCanManageDatasets] = useState(false);
   const [dataset, setDataset] = useState<any>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -117,6 +113,11 @@ function Dashboard() {
   const [viewMode, setViewMode] = useState<'shop_owner' | 'analyst'>('shop_owner');
 
   useEffect(() => {
+    try {
+      setCanManageDatasets(JSON.parse(localStorage.getItem('retailiq_user') || '{}').role === 'manager');
+    } catch {
+      setCanManageDatasets(false);
+    }
     const saved = localStorage.getItem('retailx_view_mode') as 'shop_owner' | 'analyst';
     if (saved) setViewMode(saved);
 
@@ -203,7 +204,7 @@ function Dashboard() {
               {startingProduct ? 'Open 7-day forecast & pricing' : 'Choose a product'}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="/upload" className="text-sm font-semibold text-[var(--nav-active-text)] hover:underline">Upload sales data</Link>
+            {canManageDatasets && <Link href="/upload" className="text-sm font-semibold text-[var(--nav-active-text)] hover:underline">Upload sales data</Link>}
           </div>
         </div>
 

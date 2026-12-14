@@ -55,21 +55,13 @@ FORECAST_MODEL_CONFIG = {
         "learning_rate": 0.05,
         "random_state": 42,
     },
-    # Fitted on a 28-day validation fold that ends before the first evaluation
-    # holdout (see backtest_report.json -> blend_tuning). The sweep was
-    # monotone in the XGBoost weight and bottomed out at w=1.00
-    # (8.844% vs 10.412% for the old fixed 70/30), so the seasonal baseline
-    # demonstrably hurt. Shipped as pure XGBoost rather than keeping an
-    # ensemble for its own sake; `baseline` is still computed so the UI can
-    # show the baseline-only comparison.
+    # Serving stays on the configured model while each scorecard compares
+    # candidate weights on a separate pre-fold validation window.
     "blend_weights": {
         "xgboost": 1.0,
         "seasonal_baseline": 0.0,
     },
-    "blend_selection_note": (
-        "Weights chosen by sweeping 0.00-1.00 in 0.05 steps on pooled WAPE over a "
-        "pre-fold validation window; never fitted on the reported holdout."
-    )
+    "blend_selection_note": "The serving weights are fixed. The pre-fold sweep reports candidate weights separately."
 }
 
 
@@ -110,6 +102,40 @@ def seasonal_baseline(hist: pd.DataFrame, horizon: int) -> np.ndarray:
         return np.repeat(vals[-1] if len(vals) else 0.0, horizon)
     last7 = vals[-7:]
     return np.array([last7[i % 7] for i in range(horizon)], dtype=float)
+
+
+def recursive_demand_predictions(model, hist: pd.DataFrame, horizon: int) -> np.ndarray:
+    """Forecast with the latest observed inputs and feed back predicted demand."""
+    work = hist.sort_values("sale_date").copy()
+    preds = []
+    current_price = float(work.price.iloc[-1])
+    current_promo = int(work.promo.iloc[-1])
+    holiday = int(work.holiday.iloc[-1])
+    temp = float(work.temp.iloc[-1])
+    comp = float(work.competitor_price.iloc[-1])
+
+    for _ in range(horizon):
+        next_date = pd.to_datetime(work.sale_date.iloc[-1]) + pd.Timedelta(days=1)
+        row = {
+            "lag1": work.units_sold.iloc[-1],
+            "lag7": work.units_sold.iloc[-7] if len(work) >= 7 else work.units_sold.iloc[-1],
+            "lag14": work.units_sold.iloc[-14] if len(work) >= 14 else work.units_sold.iloc[-1],
+            "roll7": work.units_sold.tail(7).mean(),
+            "std7": work.units_sold.tail(7).std() if len(work) >= 7 else 0.0,
+            "price": current_price,
+            "promo": current_promo,
+            "holiday": holiday,
+            "temp": temp,
+            "competitor_price": comp,
+            "dow": next_date.weekday(),
+            "month": next_date.month
+        }
+        pred = float(model.predict(pd.DataFrame([row])[FEATURES])[0])
+        pred = max(pred, 0.0)
+        preds.append(pred)
+        work = pd.concat([work, pd.DataFrame([{**row, "sale_date": next_date, "units_sold": pred}])], ignore_index=True)
+
+    return np.array(preds)
 
 
 def compute_explainability(model, data: pd.DataFrame) -> list:
@@ -174,36 +200,7 @@ def forecast_series(hist: pd.DataFrame, horizon: int, model=None):
             model = create_forecasting_model()
             model.fit(data[FEATURES], data["units_sold"])
         explainability = compute_explainability(model, data)
-        work = hist.sort_values("sale_date").copy()
-        preds = []
-        current_price = float(work.price.iloc[-1])
-        current_promo = int(work.promo.iloc[-1])
-        holiday = int(work.holiday.iloc[-1])
-        temp = float(work.temp.iloc[-1])
-        comp = float(work.competitor_price.iloc[-1])
-
-        for _ in range(horizon):
-            next_date = pd.to_datetime(work.sale_date.iloc[-1]) + pd.Timedelta(days=1)
-            row = {
-                "lag1": work.units_sold.iloc[-1],
-                "lag7": work.units_sold.iloc[-7] if len(work) >= 7 else work.units_sold.iloc[-1],
-                "lag14": work.units_sold.iloc[-14] if len(work) >= 14 else work.units_sold.iloc[-1],
-                "roll7": work.units_sold.tail(7).mean(),
-                "std7": work.units_sold.tail(7).std() if len(work) >= 7 else 0.0,
-                "price": current_price,
-                "promo": current_promo,
-                "holiday": holiday,
-                "temp": temp,
-                "competitor_price": comp,
-                "dow": next_date.weekday(),
-                "month": next_date.month
-            }
-            pred = float(model.predict(pd.DataFrame([row])[FEATURES])[0])
-            pred = max(pred, 0.0)
-            preds.append(pred)
-            work = pd.concat([work, pd.DataFrame([{**row, "sale_date": next_date, "units_sold": pred}])], ignore_index=True)
-
-        xgb = np.array(preds)
+        xgb = recursive_demand_predictions(model, hist, horizon)
         w_xgb = FORECAST_MODEL_CONFIG["blend_weights"]["xgboost"]
         w_base = FORECAST_MODEL_CONFIG["blend_weights"]["seasonal_baseline"]
         point = w_xgb * xgb + w_base * baseline
@@ -212,7 +209,7 @@ def forecast_series(hist: pd.DataFrame, horizon: int, model=None):
         baseline_name = (
             "XGBoost + 7-Day Seasonal Baseline"
             if w_base > 0
-            else "XGBoost (validation-tuned blend weight 1.00)"
+            else "XGBoost (weight 1.00)"
         )
 
     p50 = point

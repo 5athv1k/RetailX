@@ -68,6 +68,7 @@ services:
     environment:
       <<: *database
       RETAILX_ENV: production
+      RETAILX_LOCAL_ACCESS: ${RETAILX_LOCAL_ACCESS:-false}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the production env file}
       FORECAST_SERVICE_URL: http://forecasting:8001
       PRICING_SERVICE_URL: http://pricing:8002

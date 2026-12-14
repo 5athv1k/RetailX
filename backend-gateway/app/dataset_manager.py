@@ -6,13 +6,12 @@ from pathlib import Path
 import random
 import shutil
 import threading
+from contextlib import contextmanager
+from uuid import uuid4
 from datetime import datetime, timedelta
 from functools import wraps
 import numpy as np
 import pandas as pd
-from sklearn.cluster import KMeans
-from sklearn.ensemble import IsolationForest
-from statsmodels.tsa.seasonal import STL
 from .db import connect, execute, placeholder, scalar
 from .mining.run_mining import compute_log_log_panel_elasticity, json_safe, run_mining
 from .recommendation_engine import regenerate_recommendations
@@ -47,7 +46,6 @@ def _serialized_dataset_op(fn):
     return wrapper
 
 DATA_DIR = Path(os.getenv("DATA_DIR", "/data" if Path("/data").exists() else Path(__file__).resolve().parents[2] / "data"))
-MINING_DIR = DATA_DIR / "mining"
 
 CLUSTER_NAMES = {
     1: ("High-Volume Staples", "Everyday steady demand with low elasticity; inelastic staples and healthcare"),
@@ -56,11 +54,35 @@ CLUSTER_NAMES = {
     4: ("General Retail", "Catch-all for datasets with more than 3 natural clusters")
 }
 
+def _active_dataset_settings():
+    rows = execute("SELECT key, value FROM app_settings WHERE key IN ('active_dataset', 'dataset_meta')", (), True)
+    settings = {row["key"]: row["value"] for row in rows}
+    return settings.get("active_dataset", "walmart"), json.loads(settings.get("dataset_meta", "{}"))
+
+
+@contextmanager
+def _dataset_ingest(source):
+    """Stage immutable mining files and publish their path with the sales transaction."""
+    revision = uuid4().hex
+    mining_dir = DATA_DIR / "mining" / source / revision
+    conn = connect()
+    try:
+        mining_dir.mkdir(parents=True)
+        yield conn, mining_dir
+    except Exception:
+        conn.rollback()
+        shutil.rmtree(mining_dir, ignore_errors=True)
+        raise
+    else:
+        # Keep staged files if the database connection fails during commit.
+        # The server might have committed even if the client lost its reply.
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def get_active_dataset() -> dict:
-    rows = execute("SELECT value FROM app_settings WHERE key='active_dataset'", (), True)
-    active = rows[0]["value"] if rows else "walmart"
-    meta_rows = execute("SELECT value FROM app_settings WHERE key='dataset_meta'", (), True)
-    meta = json.loads(meta_rows[0]["value"]) if meta_rows else {}
+    active, meta = _active_dataset_settings()
 
     count_rows = execute("SELECT COUNT(*) AS total_sales FROM fact_sales", (), True)
     sales_count = int(scalar(count_rows, "total_sales", 0))
@@ -93,7 +115,7 @@ def active_currency_symbol() -> str:
     """
     return SYMBOL_BY_CURRENCY.get(get_active_dataset().get("currency", "INR"), "₹")
 
-def set_active_dataset_meta(active: str, name: str, description: str, extra: dict = None):
+def set_active_dataset_meta(active: str, name: str, description: str, extra: dict = None, *, conn=None):
     meta = {
         "name": name,
         "description": description,
@@ -102,11 +124,11 @@ def set_active_dataset_meta(active: str, name: str, description: str, extra: dic
     }
     execute(
         placeholder("INSERT INTO app_settings(key, value, updated_at) VALUES('active_dataset', ?, CURRENT_TIMESTAMP) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=CURRENT_TIMESTAMP"),
-        (active,)
+        (active,), conn=conn
     )
     execute(
         placeholder("INSERT INTO app_settings(key, value, updated_at) VALUES('dataset_meta', ?, CURRENT_TIMESTAMP) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=CURRENT_TIMESTAMP"),
-        (json.dumps(meta),)
+        (json.dumps(meta),), conn=conn
     )
 
 def generate_sample_company_csv() -> str:
@@ -173,8 +195,7 @@ def generate_sample_company_csv() -> str:
 def _refresh_model_store(dataset_name: str, retrain: bool = True):
     """Persist/refresh the demand-model artifact store (joblib).
 
-    retrain=True — full training and benchmark switches: drop this dataset's
-    stale artifacts and train ONE pooled "pretrained base" on recent history
+    retrain=True — full training and benchmark switches: use a new model namespace and train one pooled "pretrained base" on recent history
     (see shared/model_store.py). The forecasting service then loads
     per-series artifacts or this base.
 
@@ -191,7 +212,7 @@ def _refresh_model_store(dataset_name: str, retrain: bool = True):
         for p in [Path(__file__).resolve().parents[2], Path("/app"), Path(".")]:
             if (p / "shared").exists() and str(p) not in sys.path:
                 sys.path.insert(0, str(p))
-        from shared.model_store import find_newest_base, prepare_dataset_dir, save_base
+        from shared.model_store import find_newest_base, save_base
         from shared.forecast_model import make_features
 
         if not retrain:
@@ -204,10 +225,7 @@ def _refresh_model_store(dataset_name: str, retrain: bool = True):
                     "- quick upload does not retrain"
                 )
                 return bundle.get("model_version")
-            # Nothing trained anywhere yet: this first upload fits the model.
-            prepare_dataset_dir(dataset_name)
-        else:
-            prepare_dataset_dir(dataset_name)
+        # Each ingestion has a fresh model namespace.
 
         conn = connect()
         try:
@@ -226,9 +244,10 @@ def _refresh_model_store(dataset_name: str, retrain: bool = True):
             ).strftime("%Y-%m-%d")
             cur.execute(
                 placeholder(
-                    "SELECT sale_date, units_sold, price, promo, holiday, temp, "
-                    "competitor_price, sku, store_id "
-                    "FROM fact_sales WHERE sale_date >= ? ORDER BY sale_date "
+                    "SELECT sale_date, SUM(units_sold) AS units_sold, AVG(price) AS price, "
+                    "MAX(promo) AS promo, MAX(holiday) AS holiday, AVG(temp) AS temp, "
+                    "AVG(competitor_price) AS competitor_price, sku, store_id "
+                    "FROM fact_sales WHERE sale_date >= ? GROUP BY sale_date, sku, store_id ORDER BY sale_date "
                     "LIMIT 500000"
                 ),
                 (cutoff,),
@@ -261,7 +280,7 @@ def _refresh_model_store(dataset_name: str, retrain: bool = True):
         return None
 
 
-def _quick_predict_elasticity(df) -> None:
+def _quick_predict_elasticity(df, mining_dir) -> None:
     """Quick-predict upload: fit only what pricing predictions actually need.
 
     Writes the SAME log-log panel elasticity artifact the full mining
@@ -271,15 +290,10 @@ def _quick_predict_elasticity(df) -> None:
     minutes-long part: STL, K-Means, Isolation Forest, Apriori, and the
     backtest/blend sweeps.
 
-    Artifacts of the dataset this upload replaced are removed first: a stale
-    backtest or cluster table must never be presented as this dataset's
-    result. Non-fatal — on failure the queue reports "elasticity not
-    available" honestly instead of inventing one.
+    Each upload writes into a fresh directory, so older scorecards and
+    clusters cannot be mistaken for results from the incoming dataset.
     """
-    mining_dir = DATA_DIR / "mining" / "company"
     try:
-        shutil.rmtree(mining_dir, ignore_errors=True)
-        mining_dir.mkdir(parents=True, exist_ok=True)
         work = df.copy()
         if "cluster" not in work.columns:
             work["cluster"] = 1  # single cluster until full training runs K-Means
@@ -466,16 +480,10 @@ def process_company_dataset_upload(file_content: bytes, filename: str, mode: str
     sku_agg["cluster"] = 1
     df["cluster"] = 1
 
-    # Ingest into DB tables — one connection, one transaction. Every execute()
-    # below used to open its own connection and commit immediately, so a
-    # failure halfway left the old dataset deleted and the new one partially
-    # written, with mining artifacts from the old run. Now nothing is visible
-    # until a single commit, and any exception rolls the whole swap back.
-    # (Mining runs inside the window too: it only reads the in-memory
-    # DataFrame and writes artifact files, so holding the transaction open
-    # costs nothing and keeps cluster assignment atomic with the ingest.)
-    ingest = connect()
-    try:
+    dataset_name = Path(filename).stem.replace("_", " ").replace("-", " ").title() or "Company Dataset"
+    anomaly_count = None
+    association_rules_count = None
+    with _dataset_ingest("company") as (ingest, company_mining_dir):
         execute("DELETE FROM fact_sales", (), conn=ingest)
         execute("DELETE FROM dim_product", (), conn=ingest)
         execute("DELETE FROM dim_store", (), conn=ingest)
@@ -527,62 +535,32 @@ def process_company_dataset_upload(file_content: bytes, filename: str, mode: str
 
         if mode == "full":
             # Run standardized mining pipeline (STL, K-Means silhouette, Panel Elasticity, IsoForest on residuals, Apriori)
-            company_mining_dir = DATA_DIR / "mining" / "company"
-            mining_summary = run_mining("company", df_sales=df, conn=ingest, out_dir=company_mining_dir)
+            mining_summary = run_mining("company", df_sales=df, conn=ingest, out_dir=company_mining_dir, publish_legacy=False)
             anomaly_count = int(mining_summary.get("anomalies", 0))
             association_rules_count = int(mining_summary.get("association_rules", 0))
 
-            # Update dim_product with K-Means assigned clusters — same transaction.
-            clusters_file = company_mining_dir / "product_clusters.csv"
-            if clusters_file.exists():
-                cl_df = pd.read_csv(clusters_file)
-                for _, cl_row in cl_df.iterrows():
-                    execute(
-                        placeholder("UPDATE dim_product SET cluster=? WHERE sku=?"),
-                        (int(cl_row["cluster"]), str(cl_row["sku"])),
-                        conn=ingest
-                    )
+        else:
+            _quick_predict_elasticity(df, company_mining_dir)
 
-        ingest.commit()
-    except Exception:
-        # Upload fails all-or-nothing: dims/facts/cluster assignments revert
-        # and the previous dataset stays exactly as it was. Mining artifact
-        # files already written to data/mining/company/ are orphaned but
-        # unused (the active dataset did not change).
-        ingest.rollback()
-        raise
-    finally:
-        ingest.close()
+        set_active_dataset_meta(
+            active="company",
+            name=dataset_name,
+            description=f"Company sales uploaded with {len(df):,} rows across {len(unique_stores)} stores.",
+            extra={
+                "training_mode": mode,
+                "filename": filename,
+                "rows": len(df),
+                "skus": len(sku_agg),
+                "stores": len(unique_stores),
+                "date_start": unique_dates[0],
+                "date_end": unique_dates[-1],
+                "anomalies": anomaly_count,
+                "mining_revision": company_mining_dir.name,
+            },
+            conn=ingest,
+        )
 
-    if mode == "quick":
-        # Predict path: no mining sweep. Fit only the log-log elasticity the
-        # optimizer needs, and drop artifacts of the dataset this upload
-        # replaced so none of its backtests or clusters can be presented as
-        # this dataset's results. Nothing ran → nothing detected: null (not a
-        # fabricated "0 anomalies", which would read as a clean scan).
-        anomaly_count = None
-        association_rules_count = None
-        _quick_predict_elasticity(df)
-
-    # Update app settings FIRST: recommendation generation below resolves
-    # elasticity through get_active_mining_dir(), which reads `active_dataset`.
-    # Setting it afterwards pointed the lookup at the dataset we were just
-    # replacing.
-    dataset_name = Path(filename).stem.replace("_", " ").replace("-", " ").title() or "Company Dataset"
-    set_active_dataset_meta(
-        active="company",
-        name=dataset_name,
-        description=f"Custom enterprise dataset uploaded with {len(df):,} transactions, {len(sku_agg)} SKUs across {len(unique_stores)} stores.",
-        extra={
-            "filename": filename,
-            "rows": len(df),
-            "skus": len(sku_agg),
-            "stores": len(unique_stores),
-            "date_start": unique_dates[0],
-            "date_end": unique_dates[-1],
-            "anomalies": anomaly_count
-        }
-    )
+    model_version = _refresh_model_store(company_mining_dir.name, retrain=(mode == "full"))
 
     # Build the approval queue through the same optimizer path the manager's
     # "Regenerate" button uses. This replaces an inline heuristic that set
@@ -603,11 +581,6 @@ def process_company_dataset_upload(file_content: bytes, filename: str, mode: str
             f"{len(regen['failed'])} SKU(s) could not be priced by the optimizer and were left out "
             f"of the approval queue rather than given a placeholder recommendation — {detail}"
         )
-
-    # Persist (or, for quick uploads, reuse) the trained demand model —
-    # per-series artifacts are written lazily on first forecast; the pooled
-    # base is trained only when full training runs or nothing exists yet.
-    model_version = _refresh_model_store(dataset_name, retrain=(mode == "full"))
 
     return {
         "status": "success",
@@ -630,9 +603,7 @@ def switch_to_walmart_benchmark() -> dict:
     """Reload the Walmart benchmark dataset into the database."""
     norm_csv = DATA_DIR / "walmart_normalized_sales.csv"
     if not norm_csv.exists():
-        raw_csv = DATA_DIR / "walmart_sales.csv"
-        if not raw_csv.exists():
-            raise FileNotFoundError("Walmart dataset file not found.")
+        raise FileNotFoundError("Normalized Walmart dataset file not found.")
 
     WALMART_STORES = [
         (1, "Bentonville Supercenter", "Bentonville, AR", "South"),
@@ -662,67 +633,70 @@ def switch_to_walmart_benchmark() -> dict:
 
     df_sales = pd.read_csv(norm_csv)
 
-    execute("DELETE FROM fact_sales", ())
-    execute("DELETE FROM dim_product", ())
-    execute("DELETE FROM dim_store", ())
-    execute("DELETE FROM dim_date", ())
-    execute("DELETE FROM dim_promo", ())
+    with _dataset_ingest("walmart") as (ingest, mining_dir):
+        run_mining("walmart", df_sales=df_sales, out_dir=mining_dir, update_clusters=False, publish_legacy=False)
+        clusters = pd.read_csv(mining_dir / "product_clusters.csv").set_index("sku")["cluster"].to_dict()
 
-    # Dim Store
-    execute(placeholder("INSERT INTO dim_store(store_id, name, city, region) VALUES(?,?,?,?)"), WALMART_STORES, many=True)
 
-    # Dim Product
-    execute(placeholder("INSERT INTO dim_product(sku, name, category, cluster, base_cost, list_price) VALUES(?,?,?,?,?,?)"), WALMART_PRODUCTS, many=True)
+        execute("DELETE FROM fact_sales", (), conn=ingest)
+        execute("DELETE FROM dim_product", (), conn=ingest)
+        execute("DELETE FROM dim_store", (), conn=ingest)
+        execute("DELETE FROM dim_date", (), conn=ingest)
+        execute("DELETE FROM dim_promo", (), conn=ingest)
 
-    # Dim Promo
-    execute(placeholder("INSERT INTO dim_promo(promo_id, promo_flag, promo_name) VALUES(?,?,?)"), [(1, 0, "Everyday Low Price"), (2, 1, "Rollback / Promotional")], many=True)
+        # Dim Store
+        execute(placeholder("INSERT INTO dim_store(store_id, name, city, region) VALUES(?,?,?,?)"), WALMART_STORES, many=True, conn=ingest)
 
-    # Dim Date
-    unique_dates = sorted(df_sales["sale_date"].unique())
-    date_rows = []
-    for d_str in unique_dates:
-        dt = datetime.strptime(d_str, "%Y-%m-%d").date()
-        date_rows.append((dt, dt.weekday(), dt.strftime("%A"), dt.month, dt.year, 1 if dt.month in (10, 11, 12) and dt.day in (25, 26, 31) else 0))
-    execute(placeholder("INSERT INTO dim_date(date_value, day_of_week, day_name, month, year, is_holiday) VALUES(?,?,?,?,?,?)"), date_rows, many=True)
+        # Dim Product
+        prod_rows = [
+            (sku, name, category, int(clusters.get(sku, cluster)), cost, price)
+            for sku, name, category, cluster, cost, price in WALMART_PRODUCTS
+        ]
+        execute(placeholder("INSERT INTO dim_product(sku, name, category, cluster, base_cost, list_price) VALUES(?,?,?,?,?,?)"), prod_rows, many=True, conn=ingest)
 
-    # Fact Sales
-    sales_tuples = [
-        (
-            int(r["id"]), r["sale_date"], int(r["store_id"]), str(r["sku"]),
-            float(r["units_sold"]), float(r["price"]), float(r["cost"]),
-            int(r["promo"]), int(r["holiday"]), float(r["temp"]),
-            float(r.get("precipitation", 0.0)), float(r["competitor_price"]), float(r["inventory"])
+        # Dim Promo
+        execute(placeholder("INSERT INTO dim_promo(promo_id, promo_flag, promo_name) VALUES(?,?,?)"), [(1, 0, "Everyday Low Price"), (2, 1, "Rollback / Promotional")], many=True, conn=ingest)
+
+        # Dim Date
+        unique_dates = sorted(df_sales["sale_date"].unique())
+        date_rows = []
+        for d_str in unique_dates:
+            dt = datetime.strptime(d_str, "%Y-%m-%d").date()
+            date_rows.append((dt, dt.weekday(), dt.strftime("%A"), dt.month, dt.year, 1 if dt.month in (10, 11, 12) and dt.day in (25, 26, 31) else 0))
+        execute(placeholder("INSERT INTO dim_date(date_value, day_of_week, day_name, month, year, is_holiday) VALUES(?,?,?,?,?,?)"), date_rows, many=True, conn=ingest)
+
+        # Fact Sales
+        sales_tuples = [
+            (
+                int(r["id"]), r["sale_date"], int(r["store_id"]), str(r["sku"]),
+                float(r["units_sold"]), float(r["price"]), float(r["cost"]),
+                int(r["promo"]), int(r["holiday"]), float(r["temp"]),
+                float(r.get("precipitation", 0.0)), float(r["competitor_price"]), float(r["inventory"])
+            )
+            for _, r in df_sales.iterrows()
+        ]
+        batch_size = 5000
+        for i in range(0, len(sales_tuples), batch_size):
+            execute(
+                placeholder("INSERT INTO fact_sales(id, sale_date, store_id, sku, units_sold, price, cost, promo, holiday, temp, precipitation, competitor_price, inventory) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"),
+                sales_tuples[i:i + batch_size],
+                many=True, conn=ingest
+            )
+
+        set_active_dataset_meta(
+            active="walmart",
+            name="Synthetic Walmart-style benchmark",
+            description="Synthetic Walmart-style benchmark (100,100 transactions, 10 SKUs, 10 stores).",
+            extra={
+                "mining_revision": mining_dir.name,
+                "rows": len(df_sales),
+                "skus": 10,
+                "stores": 10
+            },
+            conn=ingest,
         )
-        for _, r in df_sales.iterrows()
-    ]
-    batch_size = 5000
-    for i in range(0, len(sales_tuples), batch_size):
-        execute(
-            placeholder("INSERT INTO fact_sales(id, sale_date, store_id, sku, units_sold, price, cost, promo, holiday, temp, precipitation, competitor_price, inventory) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"),
-            sales_tuples[i:i + batch_size],
-            many=True
-        )
 
-    # Execute standardized mining pipeline for walmart
-    walmart_mining_dir = DATA_DIR / "mining" / "walmart"
-    run_mining("walmart", df_sales=df_sales, out_dir=walmart_mining_dir)
-
-    # Update app settings FIRST: every consumer below resolves elasticity via
-    # get_active_mining_dir(), which reads `active_dataset`. Setting it after
-    # regenerating meant a switch away from an uploaded dataset rebuilt the
-    # queue against the OLD dataset's elasticity file — every WMT-* SKU missed,
-    # and (before elasticity_for stopped defaulting) the queue came back as ten
-    # confident "hold ... (β=-1.00 ± 0.10)" rows.
-    set_active_dataset_meta(
-        active="walmart",
-        name="Synthetic Walmart-style benchmark",
-        description="Synthetic Walmart-style benchmark (100,100 transactions, 10 SKUs, 10 stores).",
-        extra={
-            "rows": len(df_sales),
-            "skus": 10,
-            "stores": 10
-        }
-    )
+    _refresh_model_store(mining_dir.name)
 
     # Build the approval queue from the pricing optimizer.
     # This replaces the old `sample_recs` literal block: those five tuples were
@@ -734,10 +708,6 @@ def switch_to_walmart_benchmark() -> dict:
         regenerate_recommendations("system@retail.ai")
     except Exception as exc:
         print(f"[dataset_manager] recommendation regeneration failed: {exc}")
-
-    # Persist the trained demand model for the benchmark dataset (pooled base
-    # now; per-series artifacts on first forecast after switch).
-    _refresh_model_store("Synthetic Walmart-style benchmark")
 
     return {
         "status": "success",
@@ -793,6 +763,8 @@ def switch_to_m5_dataset() -> dict:
     max_d = pd.to_datetime(df_sub["sale_date"]).max()
     min_d = max_d - pd.Timedelta(days=200)
     df_sales = df_sub[pd.to_datetime(df_sub["sale_date"]) >= min_d].copy().reset_index(drop=True)
+    if df_sales.empty:
+        raise ValueError("The M5 file contains no supported product sales.")
     df_sales["id"] = range(1, len(df_sales) + 1)
     df_sales["cost"] = (df_sales["price"] * 0.60).round(2)
     df_sales["competitor_price"] = (df_sales["price"] * 1.02).round(2)
@@ -800,74 +772,77 @@ def switch_to_m5_dataset() -> dict:
     df_sales["temp"] = 68.0
     df_sales["precipitation"] = 0.0
 
-    execute("DELETE FROM fact_sales", ())
-    execute("DELETE FROM dim_product", ())
-    execute("DELETE FROM dim_store", ())
-    execute("DELETE FROM dim_date", ())
-    execute("DELETE FROM dim_promo", ())
+    with _dataset_ingest("m5") as (ingest, mining_dir):
+        run_mining("m5", df_sales=df_sales, out_dir=mining_dir, update_clusters=False, publish_legacy=False)
+        clusters = pd.read_csv(mining_dir / "product_clusters.csv").set_index("sku")["cluster"].to_dict()
 
-    # Stores
-    execute(placeholder("INSERT INTO dim_store(store_id, name, city, region) VALUES(?,?,?,?)"), M5_STORES, many=True)
 
-    # Products
-    prod_rows = [
-        (sku, name, cat, clus, cost, price)
-        for sku, (name, cat, clus, cost, price) in M5_PRODUCT_NAMES.items()
-    ]
-    execute(placeholder("INSERT INTO dim_product(sku, name, category, cluster, base_cost, list_price) VALUES(?,?,?,?,?,?)"), prod_rows, many=True)
+        execute("DELETE FROM fact_sales", (), conn=ingest)
+        execute("DELETE FROM dim_product", (), conn=ingest)
+        execute("DELETE FROM dim_store", (), conn=ingest)
+        execute("DELETE FROM dim_date", (), conn=ingest)
+        execute("DELETE FROM dim_promo", (), conn=ingest)
 
-    # Promos
-    execute(placeholder("INSERT INTO dim_promo(promo_id, promo_flag, promo_name) VALUES(?,?,?)"), [(1, 0, "Regular Shelf Price"), (2, 1, "SNAP / Event Promotion")], many=True)
+        # Stores
+        execute(placeholder("INSERT INTO dim_store(store_id, name, city, region) VALUES(?,?,?,?)"), M5_STORES, many=True, conn=ingest)
 
-    # Dates
-    unique_dates = sorted(df_sales["sale_date"].unique())
-    date_rows = []
-    for d_str in unique_dates:
-        dt = datetime.strptime(str(d_str)[:10], "%Y-%m-%d").date()
-        date_rows.append((dt, dt.weekday(), dt.strftime("%A"), dt.month, dt.year, 1 if dt.month in (10, 11, 12) and dt.day in (25, 26, 31) else 0))
-    execute(placeholder("INSERT INTO dim_date(date_value, day_of_week, day_name, month, year, is_holiday) VALUES(?,?,?,?,?,?)"), date_rows, many=True)
+        # Products
+        prod_rows = [
+            (sku, name, cat, int(clusters.get(sku, clus)), cost, price)
+            for sku, (name, cat, clus, cost, price) in M5_PRODUCT_NAMES.items()
+        ]
+        execute(placeholder("INSERT INTO dim_product(sku, name, category, cluster, base_cost, list_price) VALUES(?,?,?,?,?,?)"), prod_rows, many=True, conn=ingest)
 
-    # Fact Sales
-    sales_tuples = [
-        (
-            int(r["id"]), str(r["sale_date"])[:10], int(r["store_id"]), str(r["sku"]),
-            float(r["units_sold"]), float(r["price"]), float(r["cost"]),
-            int(r.get("promo", 0)), int(r.get("holiday", 0)), float(r.get("temp", 68.0)),
-            float(r.get("precipitation", 0.0)), float(r.get("competitor_price", r["price"])), float(r.get("inventory", 100.0))
+        # Promos
+        execute(placeholder("INSERT INTO dim_promo(promo_id, promo_flag, promo_name) VALUES(?,?,?)"), [(1, 0, "Regular Shelf Price"), (2, 1, "SNAP / Event Promotion")], many=True, conn=ingest)
+
+        # Dates
+        unique_dates = sorted(df_sales["sale_date"].unique())
+        date_rows = []
+        for d_str in unique_dates:
+            dt = datetime.strptime(str(d_str)[:10], "%Y-%m-%d").date()
+            date_rows.append((dt, dt.weekday(), dt.strftime("%A"), dt.month, dt.year, 1 if dt.month in (10, 11, 12) and dt.day in (25, 26, 31) else 0))
+        execute(placeholder("INSERT INTO dim_date(date_value, day_of_week, day_name, month, year, is_holiday) VALUES(?,?,?,?,?,?)"), date_rows, many=True, conn=ingest)
+
+        # Fact Sales
+        sales_tuples = [
+            (
+                int(r["id"]), str(r["sale_date"])[:10], int(r["store_id"]), str(r["sku"]),
+                float(r["units_sold"]), float(r["price"]), float(r["cost"]),
+                int(r.get("promo", 0)), int(r.get("holiday", 0)), float(r.get("temp", 68.0)),
+                float(r.get("precipitation", 0.0)), float(r.get("competitor_price", r["price"])), float(r.get("inventory", 100.0))
+            )
+            for _, r in df_sales.iterrows()
+        ]
+        batch_size = 5000
+        for i in range(0, len(sales_tuples), batch_size):
+            execute(
+                placeholder("INSERT INTO fact_sales(id, sale_date, store_id, sku, units_sold, price, cost, promo, holiday, temp, precipitation, competitor_price, inventory) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"),
+                sales_tuples[i:i + batch_size],
+                many=True, conn=ingest
+            )
+
+        set_active_dataset_meta(
+            active="m5",
+            name="Real M5 Walmart Dataset (Kaggle)",
+            description="Real M5 Kaggle Dataset: 842k daily sales across 10 Walmart stores with SNAP promos and event calendars.",
+            extra={
+                "mining_revision": mining_dir.name,
+                "rows": len(df_sales),
+                "skus": len(target_skus),
+                "stores": 10,
+                "currency": "USD"
+            },
+            conn=ingest,
         )
-        for _, r in df_sales.iterrows()
-    ]
-    batch_size = 5000
-    for i in range(0, len(sales_tuples), batch_size):
-        execute(
-            placeholder("INSERT INTO fact_sales(id, sale_date, store_id, sku, units_sold, price, cost, promo, holiday, temp, precipitation, competitor_price, inventory) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)"),
-            sales_tuples[i:i + batch_size],
-            many=True
-        )
 
-    m5_mining_dir = DATA_DIR / "mining" / "m5"
-    m5_mining_dir.mkdir(parents=True, exist_ok=True)
-    if not (m5_mining_dir / "elasticity.json").exists():
-        run_mining("m5", df_sales=df_sales, out_dir=m5_mining_dir)
-
-    set_active_dataset_meta(
-        active="m5",
-        name="Real M5 Walmart Dataset (Kaggle)",
-        description="Real M5 Kaggle Dataset: 842k daily sales across 10 Walmart stores with SNAP promos and event calendars.",
-        extra={
-            "rows": len(df_sales),
-            "skus": len(target_skus),
-            "stores": 10,
-            "currency": "USD"
-        }
-    )
+    _refresh_model_store(mining_dir.name)
 
     try:
         regenerate_recommendations("system@retail.ai")
     except Exception as exc:
         print(f"[dataset_manager] M5 recommendation regeneration failed: {exc}")
 
-    _refresh_model_store("Real M5 Walmart Dataset (Kaggle)")
 
     return {
         "status": "success",

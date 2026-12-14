@@ -2,6 +2,7 @@
 
 import './globals.css';
 import Navbar from '../components/Navbar';
+import { Suspense } from 'react';
 
 // Runs before first paint: reads the saved theme (or defaults to light) so
 // the page never flashes the wrong colors.
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen antialiased" style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
         <Navbar />
         <main className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-8">
-          {children}
+          <Suspense fallback={<div>Loading…</div>}>{children}</Suspense>
         </main>
       </body>
     </html>

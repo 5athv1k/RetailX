@@ -215,3 +215,10 @@ def test_login_is_throttled_after_repeated_failures():
         json={"email": "analyst@retail.ai", "password": "analyst123"},
     )
     assert ok.status_code == 200, f"unrelated account was throttled: {ok.text}"
+
+
+def test_analyst_cannot_replace_the_shared_dataset(analyst_token):
+    headers = {"Authorization": f"Bearer {analyst_token}"}
+    assert requests.post(f"{BASE_URL}/dataset/switch", json={"source": "walmart"}, headers=headers).status_code == 403
+    files = {"file": ("sample.csv", b"date,sku,store_id,units_sold,price\n", "text/csv")}
+    assert requests.post(f"{BASE_URL}/dataset/upload", files=files, headers=headers).status_code == 403

@@ -9,17 +9,19 @@ from .model import forecast_series, get_model_config, load_or_train
 app = FastAPI(title="Demand Forecasting Service", version="2.0.0")
 
 
-def _active_dataset() -> str:
+def _active_dataset() -> tuple[str, bool]:
     """Name of the active dataset — scopes which saved model artifacts apply."""
     try:
         rows = query("SELECT value FROM app_settings WHERE key='dataset_meta'")
         if rows:
-            name = json.loads(rows[0]["value"]).get("name")
-            if name:
-                return str(name)
+            meta = json.loads(rows[0]["value"])
+            if revision := meta.get("mining_revision"):
+                return revision, meta.get("training_mode") == "quick"
+            if name := meta.get("name"):
+                return str(name), True
     except Exception:
         pass
-    return "default"
+    return "default", True
 
 
 def _model_label() -> str:
@@ -50,7 +52,7 @@ def health():
 @app.post("/forecast")
 def forecast(body: ForecastBody):
     rows = query(
-        "SELECT sale_date, units_sold, price, promo, holiday, temp, competitor_price FROM fact_sales WHERE sku=? AND store_id=? ORDER BY sale_date",
+        "SELECT sale_date, SUM(units_sold) AS units_sold, AVG(price) AS price, MAX(promo) AS promo, MAX(holiday) AS holiday, AVG(temp) AS temp, AVG(competitor_price) AS competitor_price FROM fact_sales WHERE sku=? AND store_id=? GROUP BY sale_date ORDER BY sale_date",
         (body.sku, body.store_id),
     )
     if not rows:
@@ -58,8 +60,9 @@ def forecast(body: ForecastBody):
     df = pd.DataFrame([dict(r) for r in rows])
     # Load the persisted model (series artifact -> pretrained base) instead of
     # refitting per request; trains + saves once on first sight of a series.
+    dataset, reuse_saved_model = _active_dataset()
     model, model_source, model_version = load_or_train(
-        df, _active_dataset(), body.sku, body.store_id
+        df, dataset, body.sku, body.store_id, reuse_saved_model=reuse_saved_model
     )
     p10, p50, p90, baseline, explainability = forecast_series(df, body.horizon_days, model=model)
     last = pd.to_datetime(df.sale_date.iloc[-1])
@@ -87,7 +90,7 @@ def forecast(body: ForecastBody):
 @app.post("/backtest")
 def run_backtest(body: BacktestBody):
     rows = query(
-        "SELECT sale_date, units_sold, price, promo, holiday, temp, competitor_price FROM fact_sales WHERE sku=? AND store_id=? ORDER BY sale_date",
+        "SELECT sale_date, SUM(units_sold) AS units_sold, AVG(price) AS price, MAX(promo) AS promo, MAX(holiday) AS holiday, AVG(temp) AS temp, AVG(competitor_price) AS competitor_price FROM fact_sales WHERE sku=? AND store_id=? GROUP BY sale_date ORDER BY sale_date",
         (body.sku, body.store_id),
     )
     if not rows:

@@ -57,6 +57,10 @@ def main():
         assert "access-control-allow-origin" not in cross_origin.headers
 
         analyst = login("ANALYST")
+        assert client.post("/dataset/switch", headers=analyst, json={"source": "walmart"}).status_code == 403
+        assert client.post("/dataset/upload", headers=analyst, files={
+            "file": ("sample.csv", b"date,sku,store_id,units_sold,price\n", "text/csv")
+        }).status_code == 403
         pair = {"sku": args.sku, "store_id": args.store}
         forecast = request("POST", "/forecast", headers=analyst, json={**pair, "horizon_days": 7})["forecast"]
         assert len(forecast) == 7

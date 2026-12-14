@@ -1,6 +1,5 @@
 'use client';
 
-import RequireAuth from '../../components/RequireAuth';
 import { api } from '../../lib/api';
 import { fmt } from '../../lib/currency';
 import { useEffect, useState, useMemo } from 'react';
@@ -33,11 +32,7 @@ import {
 } from 'lucide-react';
 
 export default function MiningPage() {
-  return (
-    <RequireAuth>
-      <DataMiningVivaHub />
-    </RequireAuth>
-  );
+  return <DataMiningVivaHub />;
 }
 
 function DataMiningVivaHub() {
@@ -219,11 +214,11 @@ function DataMiningVivaHub() {
                 {scorecard?.overall_wape != null ? `${Number(scorecard.overall_wape).toFixed(1)}%` : '—'}
               </div>
               <div className="text-xs font-semibold mt-1.5"
-                style={{ color: scorecard?.overall_wape == null ? 'var(--text-muted)' : Number(scorecard.overall_wape) < 15 ? 'var(--accent-emerald)' : 'var(--accent-amber)' }}>
+                style={{ color: scorecard?.overall_wape == null ? 'var(--text-muted)' : Number(scorecard.overall_wape) < 10 ? 'var(--accent-emerald)' : 'var(--accent-amber)' }}>
                 {scorecard?.overall_wape == null
                   ? 'Insufficient history'
-                  : Number(scorecard.overall_wape) < 15
-                    ? '✓ Below 10% Industry Target (Walmart Benchmark: 8.84%–9.6%)'
+                  : Number(scorecard.overall_wape) < 10
+                    ? 'Below 10% WAPE'
                     : 'Expected on sparse store-item daily sales (70%+ zero-sales days). Weekly aggregated error is significantly lower.'}
               </div>
             </div>
@@ -347,7 +342,7 @@ function DataMiningVivaHub() {
                 <h3 className="font-bold text-[var(--text-primary)] text-base">Multi-Step Forecast Horizon Accuracy (WAPE %)</h3>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   Recursive multi-step evaluation over the last folds window. Prior predictions feed forward as lag features.
-                  Blend weights were fitted on a pre-fold validation window, not the holdout.
+                  The seasonal baseline and XGBoost use the same forecast origins.
                 </p>
               </div>
               <span className="badge-pill badge-emerald">Last Folds Window</span>
@@ -384,14 +379,14 @@ function DataMiningVivaHub() {
                           {vsBase != null && Number(vsBase) > 0 ? (
                             <span className="badge-pill badge-emerald">−{vsBase} pts</span>
                           ) : (
-                            <span className="badge-pill badge-slate">{vsBase != null ? `${vsBase} pts` : '—'}</span>
+                            <span className="badge-pill badge-slate">{vsBase != null ? `${Math.abs(Number(vsBase))} pts${Number(vsBase) < 0 ? " worse" : ""}` : '—'}</span>
                           )}
                         </td>
                         <td className="py-3 px-4">
                           {vsXgb == null ? (
                             <span className="badge-pill badge-slate">—</span>
                           ) : Math.abs(Number(vsXgb)) < 0.005 ? (
-                            <span className="badge-pill badge-indigo">tuned to XGBoost alone</span>
+                            <span className="badge-pill badge-indigo">matches XGBoost</span>
                           ) : Number(vsXgb) > 0 ? (
                             <span className="badge-pill badge-emerald">−{vsXgb} pts</span>
                           ) : (
@@ -413,14 +408,18 @@ function DataMiningVivaHub() {
                 <b className="text-[var(--text-primary)]">Protocol.</b> Each row above evaluates only the day sitting at
                 that lead time inside every fold&apos;s 30-day window, pooled across the 5 folds. The headline
                 WAPE on this page pools <b>every</b> holdout day (5 × 30 = 150 days, h=1…30) under the same
-                shipped model — so the two are different aggregations of the same folds, not two runs.
+                evaluated model — so the two are different aggregations of the same folds, not two runs.
               </p>
               <p>
-                <b className="text-[var(--text-primary)]">Holdout features — look-ahead disclosure.</b> Inside each holdout
-                window the exogenous columns price, competitor price, promo, holiday and temp are the
-                <b> realised actuals</b>, not forecasts. Holiday is calendar-known and price/promo are treated as
-                pre-committed plans, but <b>temperature is not knowable 30 days ahead</b> — that flatters
-                long-horizon accuracy and is the main reason XGBoost stays flat near 9–10% out to h=30.
+                <b className="text-[var(--text-primary)]">Forecast inputs. </b>
+                {scorecard?.evaluation_protocol?.holdout_exogenous_features ??
+                  'Run full training to evaluate this dataset with inputs available at each forecast origin.'}
+              </p>
+              {scorecard?.overall_wape != null && !scorecard?.forecast_input_policy && (
+                <p>This older report used observations from the holdout window. Re-run full training before using its accuracy figures for rollout decisions.</p>
+              )}
+              <p>
+                The scorecard measures forecast error on the displayed dataset. Pricing lift is a retrospective simulation.
               </p>
             </div>
 
@@ -433,16 +432,14 @@ function DataMiningVivaHub() {
                 <p>
                   <b className="text-[var(--text-primary)]">Blend weight sweep (raw).</b> Weights 0.00→1.00 in 0.05 steps,
                   scored by {scorecard.blend_tuning.objective} across{' '}
-                  {scorecard.blend_tuning.validation_window_days} days. Shipped split:{' '}
+                  {scorecard.blend_tuning.validation_window_days} days. Best sweep split:{' '}
                   <b>XGBoost {Number(scorecard.blend_tuning.chosen_xgboost_weight).toFixed(2)} / seasonal baseline{' '}
                   {Number(scorecard.blend_tuning.chosen_baseline_weight).toFixed(2)}</b>.
                 </p>
                 <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-                  WAPE: XGBoost alone {scorecard.blend_tuning.xgboost_alone_wape}% · shipped weight{' '}
+                  WAPE: XGBoost alone {scorecard.blend_tuning.xgboost_alone_wape}% · best sweep weight{' '}
                   {scorecard.blend_tuning.chosen_weight_wape}%
-                  {Number(scorecard.blend_tuning.chosen_xgboost_weight) >= 1
-                    ? ' → XGBoost alone won the sweep, so XGBoost alone ships.'
-                    : ''}
+
                 </p>
                 <div className="flex flex-wrap gap-1 pt-1">
                   {Object.entries(scorecard.blend_tuning.weights_sweep).map(([w, err]) => (
@@ -529,7 +526,7 @@ function DataMiningVivaHub() {
               <div className="rounded-xl border border-[var(--border-subtle)]/80 bg-[var(--pill-bg)] p-4">
                 <div className="font-bold text-[var(--text-primary)] mb-1">Q: What forecasting model does RetailX use? Any Prophet?</div>
                 <div className="text-[var(--text-secondary)] leading-relaxed">
-                  RetailX uses <strong>XGBRegressor alone</strong>. The earlier 70/30 blend with a 7-day seasonal baseline was dropped after a validation-fold sweep (weights 0.00→1.00 in 0.05 steps, pooled WAPE) put XGBoost at 8.84% against 10.41% for the fixed 70/30 — the baseline only added error, so it ships at weight 1.0 rather than keeping an ensemble for its own sake. Prophet is NOT installed or used — it cannot be built in Python 3.12, and XGBoost already captures seasonality via lag7, dow, and month features. Forecasting is recursive: each step&apos;s prediction feeds back as lag1/lag7/lag14 inputs for subsequent steps, so the target never leaks — though holdout promo and temperature are read as realised actuals (see the protocol note above), which does flatter long-horizon scores.
+                  RetailX uses <strong>XGBoost</strong> with a seasonal baseline for series with insufficient history. Multi-step forecasts feed each prediction into later lag features. The scorecard describes which inputs were available at each forecast origin.
                 </div>
               </div>
 

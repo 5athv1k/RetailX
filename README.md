@@ -76,7 +76,7 @@ The browser calls RetailX’s own API. Forecasting and pricing run in the Python
 | **Real M5 Walmart subset** | The repository includes a preparation script. Supply the three original M5 input CSVs separately, then generate the normalized input described below. |
 | **Company uploads** | The upload screen accepts the documented CSV or Excel schema. Use full training to fit models for a new dataset. Company data and trained artifacts stay in your workspace. |
 
-Forecast error and interval coverage depend on the dataset and horizon. A backtest on the synthetic benchmark measures performance on that benchmark. Pricing lift is a model estimate and should be interpreted as a simulated outcome. Products with insufficient price variation can lack a fitted response.
+Forecast error and interval coverage depend on the dataset and horizon. The bundled synthetic scorecard reports 21.1% WAPE with input values available at each forecast origin. A backtest on the synthetic benchmark measures performance on that benchmark. Pricing lift is a model estimate and should be interpreted as a simulated outcome. Products with insufficient price variation can lack a fitted response.
 
 <details>
 <summary><b>Prepare M5 data</b></summary>
@@ -111,8 +111,6 @@ Open [RetailX](http://localhost:3000). Choose **Manager** on the sign-in screen 
 | `make test` | Python suite. By default it uses a separate database and dataset directory for integration tests. |
 | `tests/production_smoke.py` | Seven-day forecast, price comparison, analyst submission, manager authorization, duplicate-decision handling, and the saved snapshot through the production frontend proxy. |
 | Production-configured browser test | The dashboard opened the forecast, an analyst submitted the compared price, and a manager approved it. The decision remained in history after restarting the backend and PostgreSQL. |
-
-The [GitHub Actions CI template](docs/github-actions-ci.yml) can be enabled by placing it at `.github/workflows/ci.yml` with a workflow-authorized credential.
 
 ## Production setup
 

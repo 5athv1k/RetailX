@@ -93,22 +93,14 @@ def test_quick_upload_predicts_with_saved_model():
         "no anomaly scan ran in quick mode — reporting 0 would claim a clean scan"
     )
 
-    # The replaced dataset's artifacts are gone; only fresh elasticity remains.
-    assert not (MINING_COMPANY / "backtest_report.json").exists(), (
-        "stale backtest from the previous dataset survived a quick upload"
-    )
-    elast_file = MINING_COMPANY / "elasticity.json"
-    assert elast_file.is_file(), "quick mode must fit the optimizer's elasticity"
-    skus_elast = json.loads(elast_file.read_text()).get("skus") or {}
-    assert len(skus_elast) >= 5, "per-SKU betas expected for every sku in the csv"
-
-    # The API agrees: no evaluation report to show, live elasticity present.
+    # The active revision exposes fresh elasticity and no stale scorecard.
     scorecard = requests.get(
         f"{BASE_URL}/evaluation/scorecard", headers=headers
     ).json()
     assert scorecard.get("dataset") == "No evaluation report found"
     live = requests.get(f"{BASE_URL}/elasticity", headers=headers).json()
-    assert live.get("skus")
+    assert len(live.get("skus", {})) >= 5
+    assert (MINING_COMPANY / "backtest_report.json").is_file()
 
     # Approval queue: either it was built from the quick elasticity, or the
     # upload says plainly why it could not. (In this compose topology the

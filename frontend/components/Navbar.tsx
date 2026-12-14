@@ -32,6 +32,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const [user, setUser] = useState<any>(null);
+  const canManageDatasets = user?.role === 'manager';
   const [dataset, setDataset] = useState<any>(null);
   const [pendingCount, setPendingCount] = useState<number>(0);
   const [switching, setSwitching] = useState(false);
@@ -120,10 +121,7 @@ export default function Navbar() {
   function logout() {
     localStorage.removeItem('retailiq_token');
     localStorage.removeItem('retailiq_user');
-    window.location.href = '/login';
   }
-
-  if (pathname === '/login') return null;
 
   return (
     <header
@@ -153,7 +151,8 @@ export default function Navbar() {
           {dataset && (
             <div className="relative hidden min-w-0 md:block">
               <button
-                aria-expanded={showDatasetMenu}
+                aria-expanded={canManageDatasets ? showDatasetMenu : undefined}
+                disabled={!canManageDatasets}
                 onClick={() => setShowDatasetMenu(!showDatasetMenu)}
                 className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all"
                 style={{
@@ -176,10 +175,10 @@ export default function Navbar() {
                 <span className="truncate max-w-[150px] 2xl:max-w-[200px] font-semibold" title={dataset.name} style={{ color: 'var(--text-primary)' }}>
                   {dataset.active_dataset === 'walmart' ? 'Synthetic Walmart-style benchmark' : dataset.name}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />
+                {canManageDatasets && <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-50" />}
               </button>
 
-              {showDatasetMenu && (
+              {canManageDatasets && showDatasetMenu && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowDatasetMenu(false)} />
                   <div
@@ -253,7 +252,7 @@ export default function Navbar() {
 
         {/* Nav links */}
         <nav aria-label="Workspace" className="workspace-links flex items-center gap-1">
-          {NAV_LINKS.map(({ href, label, icon: Icon, match }) => {
+          {NAV_LINKS.filter(({ href }) => href !== "/upload" || canManageDatasets).map(({ href, label, icon: Icon, match }) => {
             const isActive = match ? match(pathname) : pathname === href;
             return (
               <Link

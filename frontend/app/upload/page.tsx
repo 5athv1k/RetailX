@@ -1,6 +1,5 @@
 'use client';
 
-import RequireAuth from '../../components/RequireAuth';
 import { api, API, token } from '../../lib/api';
 import { fmt } from '../../lib/currency';
 import { useState, useRef, useEffect } from 'react';
@@ -22,11 +21,7 @@ import {
 } from 'lucide-react';
 
 export default function UploadPage() {
-  return (
-    <RequireAuth>
-      <UploadStudio />
-    </RequireAuth>
-  );
+  return <UploadStudio />;
 }
 
 function UploadStudio() {

@@ -187,7 +187,7 @@ def save_base(pooled_features, dataset: str, n_rows: int = None) -> str:
     )
 
 
-def load_or_train(hist, dataset: str, sku: str, store_id: int):
+def load_or_train(hist, dataset: str, sku: str, store_id: int, *, reuse_saved_model=True):
     """Resolve the forecasting model for one series.
 
     Returns (model_or_None, source, model_version) where source is one of
@@ -206,7 +206,7 @@ def load_or_train(hist, dataset: str, sku: str, store_id: int):
         # Cross-dataset reuse: no base for THIS dataset yet — serve the newest
         # base saved anywhere rather than refitting. This is the fast-upload
         # contract: ingest the csv, predict with the already-trained model.
-        found = find_newest_base()
+        found = find_newest_base() if reuse_saved_model else None
         if found is not None:
             _, bundle = found
             return bundle["model"], "pretrained-base", bundle.get("model_version")

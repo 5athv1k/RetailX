@@ -55,7 +55,9 @@ from shared.forecast_model import (
     FEATURE_LABELS,
     FORECAST_MODEL_CONFIG,
     get_model_config,
-    create_forecasting_model
+    create_forecasting_model,
+    recursive_demand_predictions,
+    seasonal_baseline,
 )
 
 
@@ -498,7 +500,7 @@ def run_isolation_forest_on_residuals(df: pd.DataFrame) -> pd.DataFrame:
     """
     anomalies_rows = []
 
-    for (sku, store_id), grp in df.groupby(["sku", "store_id"]):
+    for (sku, _), grp in df.groupby(["sku", "store_id"]):
         s = grp.sort_values("sale_date").copy()
         if len(s) < 20:
             continue
@@ -591,7 +593,7 @@ def run_isolation_forest_on_residuals(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(anomalies_rows)
 
 
-def run_kmeans_clustering(df: pd.DataFrame) -> tuple[pd.DataFrame, float, int, dict]:
+def run_kmeans_clustering(df: pd.DataFrame, *, conn=None, update_db=True) -> tuple[pd.DataFrame, float, int, dict]:
     """K-Means clustering on standardized features: mean velocity, CV, avg price, elasticity.
     k chosen by silhouette score; cluster names derived from centroid profiles.
     """
@@ -599,7 +601,7 @@ def run_kmeans_clustering(df: pd.DataFrame) -> tuple[pd.DataFrame, float, int, d
     for sku, grp in df.groupby("sku"):
         daily_units = grp.groupby("sale_date")["units_sold"].sum()
         mean_v = float(daily_units.mean())
-        cv = float(daily_units.std() / max(mean_v, 1e-4))
+        cv = float(daily_units.std() / max(mean_v, 1e-4)) if len(daily_units) > 1 else 0.0
         avg_p = float(grp["price"].mean())
         cost = float(grp.get("cost", grp["price"] * 0.6).mean())
 
@@ -635,8 +637,14 @@ def run_kmeans_clustering(df: pd.DataFrame) -> tuple[pd.DataFrame, float, int, d
     scaler = StandardScaler()
     X_scaled = scaler.fit_transform(sdf[features])
 
+    distinct_profiles = len(np.unique(X_scaled, axis=0))
+    if distinct_profiles == 1:
+        sdf["cluster"] = 1
+        sdf["cluster_name"] = "General Retail Products"
+        return sdf, 0.0, 1, {1: 0.0}
+
     sil_scores = {}
-    for candidate_k in range(2, min(6, len(sdf))):
+    for candidate_k in range(2, min(5, len(sdf) - 1, distinct_profiles) + 1):
         km = KMeans(n_clusters=candidate_k, random_state=42, n_init=15)
         labels = km.fit_predict(X_scaled)
         score = float(silhouette_score(X_scaled, labels))
@@ -677,19 +685,19 @@ def run_kmeans_clustering(df: pd.DataFrame) -> tuple[pd.DataFrame, float, int, d
 
     sdf["cluster_name"] = sdf["cluster"].map(cluster_name_map)
 
-    # Write cluster_id back to dim_product table in database.
-    # When the caller passed a live connection (the upload's ingest txn),
-    # the update MUST ride that same connection: opening a second connection
-    # here blocks on the ingest txn's own uncommitted dim_product rows and
-    # deadlocks the calling thread — the ingest connection then sits idle in
-    # the transaction forever, holding the dataset lock. With conn=None
-    # (standalone CLI use) execute() opens its own connection as before.
-    try:
-        from app.db import execute, placeholder
-        for _, r in sdf.iterrows():
-            execute(placeholder("UPDATE dim_product SET cluster = ? WHERE sku = ?"), (int(r["cluster"]), str(r["sku"])), conn=conn)
-    except Exception:
-        pass
+    if update_db:
+        try:
+            from app.db import execute, placeholder
+            for _, row in sdf.iterrows():
+                execute(
+                    placeholder("UPDATE dim_product SET cluster = ? WHERE sku = ?"),
+                    (int(row["cluster"]), str(row["sku"])),
+                    conn=conn,
+                )
+        except Exception:
+            if conn is not None:
+                raise
+            # Standalone mining can run before a database has been initialized.
 
     return sdf, round(best_score, 4), best_k, sil_scores
 
@@ -912,46 +920,25 @@ def _fit_model(train_data: pd.DataFrame):
     return model
 
 
-def _recursive_forecast(model, history: pd.DataFrame, n_steps: int, price: float, promo: int, holiday: int, temp: float, comp: float) -> np.ndarray:
-    """True recursive multi-step forecast: each step's prediction feeds the next step's lags.
-    No holdout-actual values are used — all lag/rolling features come from prior predictions.
-    This avoids look-ahead leakage in multi-horizon evaluation.
-    """
-    work = history.sort_values("sale_date").copy()
-    preds = []
-    for step in range(n_steps):
-        next_date = pd.to_datetime(work["sale_date"].iloc[-1]) + pd.Timedelta(days=1)
-        row = {
-            "lag1": work["units_sold"].iloc[-1],
-            "lag7": work["units_sold"].iloc[-7] if len(work) >= 7 else work["units_sold"].iloc[-1],
-            "lag14": work["units_sold"].iloc[-14] if len(work) >= 14 else work["units_sold"].iloc[-1],
-            "roll7": work["units_sold"].tail(7).mean(),
-            "std7": work["units_sold"].tail(7).std() if len(work) >= 7 else 0.0,
-            "price": price,
-            "promo": promo,
-            "holiday": holiday,
-            "temp": temp,
-            "competitor_price": comp,
-            "dow": next_date.weekday(),
-            "month": next_date.month
-        }
-        pred = float(model.predict(pd.DataFrame([row])[FEATURES])[0])
-        pred = max(pred, 0.0)
-        preds.append(pred)
-        # Append the prediction (not actual) to history — this is what makes it truly recursive
-        new_row = pd.DataFrame([{**row, "sale_date": next_date, "units_sold": pred}])
-        work = pd.concat([work, new_row], ignore_index=True)
-    return np.array(preds)
+def _forecast_at_origin(group, model, cutoff, validation_dates):
+    """Align predictions to observation dates, preserving lead times across gaps."""
+    history = group[group["sale_date"] < cutoff].sort_values("sale_date")
+    last_observed = history["sale_date"].iloc[-1]
+    horizon = (validation_dates[-1] - last_observed).days
+    xgb = recursive_demand_predictions(model, history, horizon)
+    baseline = seasonal_baseline(history, horizon)
+    forecast_dates = pd.date_range(last_observed + pd.Timedelta(days=1), periods=horizon)
+    return pd.DataFrame(
+        {"xgb": xgb, "baseline": baseline}, index=forecast_dates
+    ).reindex(validation_dates)
 
 
 def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_map: dict) -> dict:
     """True 5-fold expanding window rolling-origin backtest with recursive multi-step forecasting.
 
     KEY PROPERTIES:
-    1. RECURSIVE FORECASTING: Holdout-step predictions feed subsequent lag features — the
-       TARGET never leaks. Exogenous holdout columns (price, competitor_price, promo, holiday,
-       temp) are read from the realised holdout rows; see evaluation_protocol in the output,
-       which discloses that promo/temp are not knowable 30 days ahead.
+    1. RECURSIVE FORECASTING: Predictions feed subsequent lags. The latest
+       observations at the origin supply the external features, matching serving.
     2. FOLD LAYOUT: Data spans T days. The final 150 days are split into 5 equal holdout windows
        of H=30 days each (the last folds of the data, extending to the very end of the series).
        Each fold's training set expands.
@@ -966,14 +953,13 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
     4. MULTI-HORIZON EVALUATION: WAPE evaluated at h=1, 7, 14, 30 days for:
        - 7-day seasonal lag baseline
        - XGBoost regressor (shared specification)
-       - the tuned blend
-    5. BLEND WEIGHT TUNING: w is swept 0.00..1.00 by 0.05 on pooled WAPE over the pre-fold
-       validation window (never a test window). w=1.00 — XGBoost alone — is allowed to win
-       and did, so that is what ships. Result recorded in backtest_report.json -> blend_tuning.
+       - the configured serving blend
+    5. BLEND COMPARISON: The pre-fold sweep is diagnostic. Holdout metrics
+       use the same configured weights as the forecasting service.
     6. MODEL CLASS: Instantiates shared create_forecasting_model() — identical to forecasting-service.
     """
     start_timer = time.perf_counter()
-    df["sale_date"] = pd.to_datetime(df["sale_date"])
+    df = df.assign(sale_date=pd.to_datetime(df["sale_date"]))
     unique_dates = sorted(df["sale_date"].unique())
     T = len(unique_dates)
     H = 30  # 30-day holdout window per fold
@@ -1016,35 +1002,42 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
     distinct_stores = sorted(df["store_id"].unique())
     eval_stores = distinct_stores[:3] if len(distinct_stores) > 3 else distinct_stores
     eval_df = df[df["store_id"].isin(eval_stores)].copy()
+    eval_df = eval_df.groupby(["sku", "store_id", "sale_date"], as_index=False).agg(
+        units_sold=("units_sold", "sum"),
+        price=("price", "mean"),
+        cost=("cost", "mean"),
+        competitor_price=("competitor_price", "mean"),
+        temp=("temp", "mean"),
+        promo=("promo", "max"),
+        holiday=("holiday", "max"),
+    )
 
     # Pre-fold calibration window: 28 days before the first holdout window
     first_holdout_start_idx = T - (n_folds * H)
     train_pre_end_idx = max(0, first_holdout_start_idx - 28)
-    pre_train_dates = set(unique_dates[:train_pre_end_idx])
     pre_val_dates = set(unique_dates[train_pre_end_idx:first_holdout_start_idx])
     all_oof_errors = []  # Accumulated out-of-fold residuals for conformal calibration
 
-    # Build pre-fold calibration residuals
+    shipped_weight = float(FORECAST_MODEL_CONFIG["blend_weights"]["xgboost"])
+    calibration_cutoff = unique_dates[train_pre_end_idx]
+
     val_actuals: list = []
     val_xgb_preds: list = []
     val_base_preds: list = []
-    for (sku, store_id), grp in eval_df.groupby(["sku", "store_id"]):
-        feat_df = prepare_timeseries_features(grp)
-        tr0 = feat_df[feat_df["sale_date"].isin(pre_train_dates)].dropna(subset=FEATURES + ["units_sold"])
-        val0 = feat_df[feat_df["sale_date"].isin(pre_val_dates)].dropna(subset=FEATURES + ["units_sold"])
-        if len(tr0) >= 20 and len(val0) > 0:
-            m0 = _fit_model(tr0)
-            pred0 = np.maximum(m0.predict(val0[FEATURES]), 0)
-            all_oof_errors.extend(val0["units_sold"].values - pred0)
-
-            # Same series, used to pick the blend weight (see below).
-            history = dict(zip(feat_df["sale_date"], feat_df["units_sold"]))
-            base0 = [history.get(d - pd.Timedelta(days=7), np.nan) for d in val0["sale_date"]]
-            for a, x, b in zip(val0["units_sold"].values, pred0, base0):
-                if b is not None and not (isinstance(b, float) and np.isnan(b)):
-                    val_actuals.append(float(a))
-                    val_xgb_preds.append(float(x))
-                    val_base_preds.append(float(b))
+    for _, grp in eval_df.groupby(["sku", "store_id"]):
+        feat_df = prepare_timeseries_features(grp[grp["sale_date"] < calibration_cutoff])
+        tr0 = feat_df.dropna(subset=FEATURES + ["units_sold"])
+        val0 = grp[grp["sale_date"].isin(pre_val_dates)].sort_values("sale_date")
+        if len(tr0) >= 20 and not val0.empty:
+            dates = pd.DatetimeIndex(val0["sale_date"])
+            predictions = _forecast_at_origin(grp, _fit_model(tr0), calibration_cutoff, dates)
+            actual = val0["units_sold"].to_numpy(dtype=float)
+            xgb = predictions["xgb"].to_numpy()
+            baseline = predictions["baseline"].to_numpy()
+            val_actuals.extend(actual)
+            val_xgb_preds.extend(xgb)
+            val_base_preds.extend(baseline)
+            all_oof_errors.extend(actual - (shipped_weight * xgb + (1.0 - shipped_weight) * baseline))
 
     # --- BLEND WEIGHT TUNING on the pre-fold validation window ---------------
     # The 28-day window immediately before the first evaluation holdout is never
@@ -1077,13 +1070,9 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
         "xgboost_alone_wape": weight_sweep.get("1.00"),
         "chosen_weight_wape": weight_sweep.get(f"{tuned_w:.2f}"),
         "note": (
-            "Weights are fitted on a validation fold, not the holdout. If XGBoost "
-            "alone won the sweep the model is shipped as XGBoost alone."
+            "The sweep compares candidate weights. Holdout evaluation uses the configured serving weights."
         ),
     }
-
-    # Recursion must feed back whatever model we actually ship.
-    w_xgb_tuned = float(tuned_w)
 
     fold_metrics = []
     all_actuals = []
@@ -1104,7 +1093,6 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
     for fold_idx in range(n_folds):
         cutoff_idx = T - (n_folds - fold_idx) * H
         test_end_idx = cutoff_idx + H
-        train_dates = set(unique_dates[:cutoff_idx])
         test_dates = list(unique_dates[cutoff_idx:test_end_idx])
 
         train_start = unique_dates[0].strftime("%Y-%m-%d")
@@ -1126,81 +1114,22 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
         fold_horizon_xgb = {h: [] for h in eval_horizons}
         fold_horizon_blend = {h: [] for h in eval_horizons}
 
-        for (sku, store_id), grp in eval_df.groupby(["sku", "store_id"]):
+        for (sku, _), grp in eval_df.groupby(["sku", "store_id"]):
             c = cluster_map.get(sku, 1)
-            feat_df = prepare_timeseries_features(grp)
-            train_data = feat_df[feat_df["sale_date"].isin(train_dates)].dropna(subset=FEATURES + ["units_sold"])
-            test_data = feat_df[feat_df["sale_date"].isin(set(test_dates))].sort_values("sale_date").dropna(subset=["units_sold"])
-
-            if len(train_data) < 25 or len(test_data) == 0:
+            cutoff = test_dates[0]
+            feat_df = prepare_timeseries_features(grp[grp["sale_date"] < cutoff])
+            train_data = feat_df.dropna(subset=FEATURES + ["units_sold"])
+            test_data = grp[grp["sale_date"].isin(test_dates)].sort_values("sale_date").dropna(subset=["units_sold"])
+            if len(train_data) < 25 or test_data.empty:
                 continue
 
-            model = _fit_model(train_data)
-
-            last_price = float(train_data["price"].iloc[-1])
-            last_promo = int(train_data["promo"].iloc[-1]) if "promo" in train_data.columns else 0
-            last_holiday = int(train_data["holiday"].iloc[-1]) if "holiday" in train_data.columns else 0
-            last_temp = float(train_data["temp"].iloc[-1]) if "temp" in train_data.columns else 22.0
-            last_comp = float(train_data["competitor_price"].iloc[-1]) if "competitor_price" in train_data.columns else last_price
-
-            history_for_forecast = grp[grp["sale_date"].isin(train_dates)].sort_values("sale_date").copy()
-            n_steps = len(test_dates)
-
-            test_prices = test_data["price"].values if "price" in test_data.columns else np.full(n_steps, last_price)
-            test_promos = test_data["promo"].values if "promo" in test_data.columns else np.zeros(n_steps, dtype=int)
-            test_holidays = test_data["holiday"].values if "holiday" in test_data.columns else np.zeros(n_steps, dtype=int)
-            test_temps = test_data["temp"].values if "temp" in test_data.columns else np.full(n_steps, last_temp)
-            test_comps = test_data["competitor_price"].values if "competitor_price" in test_data.columns else test_prices
-
-            # TRUE RECURSIVE MULTI-STEP FORECAST
-            work_hist = history_for_forecast.copy()
-            ensemble_pred = []
-            xgb_preds_series = []
-            base_preds_series = []
-
-            for step in range(n_steps):
-                p_exog = float(test_prices[min(step, len(test_prices)-1)])
-                promo_exog = int(test_promos[min(step, len(test_promos)-1)])
-                hol_exog = int(test_holidays[min(step, len(test_holidays)-1)])
-                temp_exog = float(test_temps[min(step, len(test_temps)-1)])
-                comp_exog = float(test_comps[min(step, len(test_comps)-1)])
-
-                next_date = pd.to_datetime(work_hist["sale_date"].iloc[-1]) + pd.Timedelta(days=1)
-                row = {
-                    "lag1": work_hist["units_sold"].iloc[-1],
-                    "lag7": work_hist["units_sold"].iloc[-7] if len(work_hist) >= 7 else work_hist["units_sold"].iloc[-1],
-                    "lag14": work_hist["units_sold"].iloc[-14] if len(work_hist) >= 14 else work_hist["units_sold"].iloc[-1],
-                    "roll7": work_hist["units_sold"].tail(7).mean(),
-                    "std7": work_hist["units_sold"].tail(7).std() if len(work_hist) >= 7 else 0.0,
-                    "price": p_exog,
-                    "promo": promo_exog,
-                    "holiday": hol_exog,
-                    "temp": temp_exog,
-                    "competitor_price": comp_exog,
-                    "dow": next_date.weekday(),
-                    "month": next_date.month
-                }
-                xgb_pred = max(float(model.predict(pd.DataFrame([row])[FEATURES])[0]), 0.0)
-
-                # 7-day seasonal baseline from recursive work history
-                last7 = work_hist["units_sold"].values[-7:] if len(work_hist) >= 7 else np.repeat(work_hist["units_sold"].values[-1], 7)
-                seasonal_b = float(last7[step % 7])
-
-                # Tuned blend: weight chosen on the pre-fold validation fold
-                blended = w_xgb_tuned * xgb_pred + (1.0 - w_xgb_tuned) * seasonal_b
-                ensemble_pred.append(blended)
-                xgb_preds_series.append(xgb_pred)
-                base_preds_series.append(seasonal_b)
-
-                # Feed back prediction (not actual) into history
-                new_row = pd.DataFrame([{"sale_date": next_date, "units_sold": blended,
-                                         "price": p_exog, "promo": promo_exog, "holiday": hol_exog,
-                                         "temp": temp_exog, "competitor_price": comp_exog}])
-                work_hist = pd.concat([work_hist, new_row], ignore_index=True)
-
-            ensemble_pred = np.array(ensemble_pred)
-            y = test_data["units_sold"].values[:len(ensemble_pred)]
-            y_pred = ensemble_pred[:len(y)]
+            dates = pd.DatetimeIndex(test_data["sale_date"])
+            predictions = _forecast_at_origin(grp, _fit_model(train_data), cutoff, dates)
+            xgb_preds_series = predictions["xgb"].to_numpy()
+            base_preds_series = predictions["baseline"].to_numpy()
+            y = test_data["units_sold"].to_numpy(dtype=float)
+            y_pred = shipped_weight * xgb_preds_series + (1.0 - shipped_weight) * base_preds_series
+            lead_times = (dates - cutoff).days.to_numpy() + 1
 
             p10 = np.maximum(y_pred + q10, 0)
             p90 = np.maximum(y_pred + q90, 0)
@@ -1211,17 +1140,19 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
             fold_p90s.extend(p90)
             fold_clusters.extend([c] * len(y))
 
-            # Record per-horizon data
-            for h in eval_horizons:
-                if h <= len(y):
-                    fold_horizon_act[h].append(float(y[h-1]))
-                    fold_horizon_base[h].append(float(base_preds_series[h-1]))
-                    fold_horizon_xgb[h].append(float(xgb_preds_series[h-1]))
-                    fold_horizon_blend[h].append(float(y_pred[h-1]))
+            for idx, lead in enumerate(lead_times):
+                if lead in fold_horizon_act:
+                    fold_horizon_act[lead].append(float(y[idx]))
+                    fold_horizon_base[lead].append(float(base_preds_series[idx]))
+                    fold_horizon_xgb[lead].append(float(xgb_preds_series[idx]))
+                    fold_horizon_blend[lead].append(float(y_pred[idx]))
 
             if fold_idx == n_folds - 1:
                 all_base_prices.extend(test_data["price"].values[:len(y)])
                 all_costs.extend(test_data["cost"].values[:len(y)] if "cost" in test_data.columns else (test_data["price"].values[:len(y)] * 0.6))
+
+        if not fold_actuals:
+            continue
 
         act_arr = np.array(fold_actuals)
         pred_arr = np.array(fold_preds)
@@ -1285,6 +1216,16 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
 
         # Accumulate this fold's holdout residuals for subsequent fold calibration
         all_oof_errors.extend(act_arr - pred_arr)
+
+    if not all_actuals:
+        return {
+            "overall_wape": None,
+            "overall_mape": None,
+            "mape_trend": [],
+            "horizon_wape": {},
+            "folds": [],
+            "conformal_calibration_explanation": "No SKU/store series had sufficient history in the evaluation windows.",
+        }
 
     tot_act = np.array(all_actuals)
     tot_pred = np.array(all_preds)
@@ -1399,20 +1340,19 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
         "methodology": (
             "Rolling-origin 5-fold expanding window backtest with RECURSIVE multi-step forecasting "
             "(lags built from prior predictions, not holdout actuals). "
-            f"Blend: {round(w_xgb_tuned * 100)}% XGBoost + {round((1.0 - w_xgb_tuned) * 100)}% 7-day seasonal lag baseline, "
-            "weights fitted on a pre-fold validation window. "
+            f"Blend: {round(shipped_weight * 100)}% XGBoost + {round((1.0 - shipped_weight) * 100)}% 7-day seasonal lag baseline, "
+            "Weights from the serving configuration. "
             "Conformal P10/P90 calibrated on prior fold out-of-fold residuals."
         ),
         "model_class_backtest": model_class,
         "model_class_service": model_class,
         "model_config_backtest": get_model_config(),
         "model_config_service": get_model_config(),
-        "blend_weights": {"xgboost": w_xgb_tuned, "seasonal_baseline": round(1.0 - w_xgb_tuned, 2)},
+        "blend_weights": {"xgboost": shipped_weight, "seasonal_baseline": round(1.0 - shipped_weight, 2)},
         "blend_tuning": blend_tuning,
         "blend_tuning_note": (
-            "Blend weights are fitted on a 28-day validation window that ends before the first "
-            "evaluation holdout, never on the holdout itself. The sweep includes w=1.00 "
-            "(XGBoost alone), so if the baseline added nothing the blend ships as pure XGBoost."
+            "The 28-day pre-fold window compares candidate weights. The headline and "
+            "horizon results use the configured serving weights."
         ),
         "evaluation_protocol": {
             "headline_overall_wape": (
@@ -1426,18 +1366,16 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
                 "therefore different aggregations of the same folds, not two runs."
             ),
             "headline_model": (
-                "The headline uses the same tuned blend as the horizon table's 'blend' column, "
+                "The headline uses the same configured blend as the horizon table's 'blend' column, "
                 "so the two are directly comparable once read as pooled-vs-per-lead-time."
             ),
             "holdout_exogenous_features": (
-                "LOOK-AHEAD DISCLOSURE: within each holdout window the features price, "
-                "competitor_price, promo, holiday and temp are the REALISED ACTUAL values, "
-                "not forecasts. Holiday is calendar-known and safe; price/competitor price are "
-                "treated as pre-committed list prices; promo and temp are NOT knowable 30 days "
-                "ahead, so they flatter long-horizon accuracy. This is the main reason "
-                "XGBoost stays flat near 9-10% out to h=30."
+                "At each forecast origin, price, competitor price, promotion, holiday flag "
+                "and temperature carry forward the latest observation, matching the live "
+                "forecast. Holdout sales are used to score the predictions."
             ),
         },
+        "forecast_input_policy": "last_observation_at_origin",
         "folds": fold_metrics,
         "mape_trend": mape_trend,
         "overall_wape": overall_wape,
@@ -1458,7 +1396,7 @@ def run_rolling_origin_backtest(df: pd.DataFrame, cluster_map: dict, elasticity_
     }
 
 
-def run_mining(dataset_id: str = "walmart", df_sales: pd.DataFrame | None = None, conn=None, out_dir: Path | None = None) -> dict:
+def run_mining(dataset_id: str = "walmart", df_sales: pd.DataFrame | None = None, conn=None, out_dir: Path | None = None, *, update_clusters=True, publish_legacy=True) -> dict:
     """Main pipeline execution invoked by ETL and API upload handlers."""
     base_dir = _get_base_data_dir()
     target_out = out_dir or (base_dir / "mining" / dataset_id)
@@ -1484,7 +1422,7 @@ def run_mining(dataset_id: str = "walmart", df_sales: pd.DataFrame | None = None
             df[col] = default_v
 
     # 2. K-Means Product Clustering (Standardized, Silhouette-optimized)
-    sku_clusters_df, sil_score, best_k, sil_scores = run_kmeans_clustering(df)
+    sku_clusters_df, sil_score, best_k, sil_scores = run_kmeans_clustering(df, conn=conn, update_db=update_clusters)
     sku_clusters_df[["sku", "avg_units", "avg_price", "cluster", "cluster_name"]].to_csv(target_out / "product_clusters.csv", index=False)
 
     cluster_map = dict(zip(sku_clusters_df["sku"], sku_clusters_df["cluster"]))
@@ -1522,6 +1460,11 @@ def run_mining(dataset_id: str = "walmart", df_sales: pd.DataFrame | None = None
 
     # 7. 5-Fold Rolling-Origin Backtest (recursive multi-step)
     backtest_report = run_rolling_origin_backtest(df, cluster_map, elasticity_table)
+    backtest_report["dataset"] = {
+        "walmart": "Synthetic Walmart-style benchmark",
+        "m5": "Real M5 Walmart dataset",
+        "company": "Uploaded Company Dataset",
+    }.get(dataset_id, dataset_id)
     with open(target_out / "backtest_report.json", "w") as f:
         json.dump(json_safe(backtest_report), f, indent=2)
 
@@ -1535,10 +1478,9 @@ def run_mining(dataset_id: str = "walmart", df_sales: pd.DataFrame | None = None
         "silhouette_score": sil_score,
         "silhouette_scores_k2_to_k5": sil_scores,
         "chosen_k_rationale": (
-            f"k=3 chosen (silhouette={sil_scores.get(3, 0):.4f}). "
-            f"k=4 silhouette={sil_scores.get(4, 0):.4f} but collapses into a singleton cluster (1 SKU). "
-            f"k=2 silhouette={sil_scores.get(2, 0):.4f} merges diverse staples with elastic goods. "
-            "k=3 maintains commercially robust clusters: High-Volume Staples, Premium & Discretionary, Promotional & Price-Elastic."
+            "The product profiles support a single cluster."
+            if best_k == 1
+            else f"Selected {best_k} clusters with silhouette score {sil_score:.4f}."
         ),
         "clusters_count": best_k,
         "anomalies_detected": len(anomalies_df),
@@ -1554,16 +1496,17 @@ def run_mining(dataset_id: str = "walmart", df_sales: pd.DataFrame | None = None
     with open(target_out / "mining_report.json", "w") as f:
         json.dump(json_safe(mining_report), f, indent=2)
 
-    # Maintain backward compatibility: also sync to data/mining/ root
-    flat_mining_dir = base_dir / "mining"
-    flat_mining_dir.mkdir(parents=True, exist_ok=True)
-    for fname in ["product_clusters.csv", "elasticity.json", "stl_summary.csv", "stl_curves.json",
-                  "anomalies.csv", "association_rules.csv", "association_shuffle_control.json",
-                  "backtest_report.json", "mining_report.json"]:
-        src = target_out / fname
-        dst = flat_mining_dir / fname
-        if src.exists():
-            shutil.copyfile(src, dst)
+    # Standalone tools can still read the flat compatibility files.
+    if publish_legacy:
+        flat_mining_dir = base_dir / "mining"
+        flat_mining_dir.mkdir(parents=True, exist_ok=True)
+        for fname in ["product_clusters.csv", "elasticity.json", "stl_summary.csv", "stl_curves.json",
+                      "anomalies.csv", "association_rules.csv", "association_shuffle_control.json",
+                      "backtest_report.json", "mining_report.json"]:
+            src = target_out / fname
+            dst = flat_mining_dir / fname
+            if src.exists():
+                shutil.copyfile(src, dst)
 
     print(f"[{dataset_id}] Mining pipeline executed successfully. Artifacts written to {target_out}")
     return {

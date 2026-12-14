@@ -1,6 +1,5 @@
 'use client';
 
-import RequireAuth from '../../components/RequireAuth';
 import Sparkline from '../../components/Sparkline';
 import { api, apiPaged } from '../../lib/api';
 import { fmt } from '../../lib/currency';
@@ -25,11 +24,7 @@ import {
 } from 'lucide-react';
 
 export default function Products() {
-  return (
-    <RequireAuth>
-      <Catalog />
-    </RequireAuth>
-  );
+  return <Catalog />;
 }
 
 const CLUSTER_COLORS: Record<string, { badge: string; accent: string }> = {

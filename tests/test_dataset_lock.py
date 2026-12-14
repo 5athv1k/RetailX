@@ -55,3 +55,25 @@ def test_lock_released_after_failure():
     with pytest.raises(RuntimeError):
         wrapped()
     assert _lock_is_free(), "lock must be released even when the operation raises"
+
+
+def test_failed_ingest_keeps_previous_artifacts_and_rolls_back(tmp_path, monkeypatch):
+    from unittest.mock import Mock
+
+    conn = Mock()
+    monkeypatch.setattr(dm, "connect", lambda: conn)
+    monkeypatch.setattr(dm, "DATA_DIR", tmp_path)
+    previous = tmp_path / "mining" / "walmart" / "previous"
+    previous.mkdir(parents=True)
+    (previous / "backtest_report.json").write_text("previous scorecard")
+
+    with pytest.raises(ValueError, match="invalid row"):
+        with dm._dataset_ingest("walmart") as (transaction, staged):
+            assert transaction is conn
+            (staged / "backtest_report.json").write_text("unpublished scorecard")
+            raise ValueError("invalid row")
+
+    conn.rollback.assert_called_once()
+    conn.commit.assert_not_called()
+    assert not staged.exists()
+    assert (previous / "backtest_report.json").read_text() == "previous scorecard"
